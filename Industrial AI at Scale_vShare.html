@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaling AI in Industrial Enterprises — Chevron</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+ --g:#009a44;--gd:#007a35;--gl:#e8f5ee;
+ --bk:#111;--wh:#fff;
+ --t1:#111;--t2:#444;--t3:#777;
+ --bd:#e0e0e0;--bg:#f7f7f5;
+ --font:'DM Sans',sans-serif;
+ --serif:'DM Serif Display',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--wh);color:var(--t1);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* ── MASTHEAD ── */
+.mast{background:var(--bk);padding:0 48px;display:flex;align-items:stretch;justify-content:space-between;border-bottom:4px solid var(--g);position:sticky;top:0;z-index:200}
+.mast-l{display:flex;flex-direction:column;justify-content:center;padding:16px 0}
+.mast-title{font-size:18px;font-weight:500;color:var(--wh);letter-spacing:.01em}
+.mast-meta{font-size:13px;color:#888;margin-top:3px}
+.mast-logo{display:flex;align-items:center;padding:16px 0 16px 48px;border-left:1px solid #333;margin-left:48px}
+.bcg-logo{font-size:20px;font-weight:600;color:var(--g);letter-spacing:.15em}
+
+/* ── NAV ── */
+.nav{background:var(--wh);border-bottom:1px solid var(--bd);position:sticky;top:67px;z-index:100;display:flex;padding:0 48px;gap:4px}
+.nav-btn{padding:18px 22px 16px;font-size:16px;font-weight:400;color:var(--t3);cursor:pointer;border-bottom:3px solid transparent;background:none;border-left:none;border-right:none;border-top:none;white-space:nowrap;transition:color .15s}
+.nav-btn:hover{color:var(--t1)}
+.nav-btn.active{color:var(--t1);font-weight:600;border-bottom-color:var(--g)}
+
+/* ── PANELS ── */
+.panel{display:none}.panel.active{display:block}
+
+/* ── INTRO BAND ── */
+.intro{background:var(--bk);padding:56px 48px 48px;border-bottom:4px solid var(--g)}
+.intro-tag{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:18px}
+.intro-h{font-family:var(--serif);font-size:36px;font-weight:400;color:var(--wh);line-height:1.25;max-width:780px;margin-bottom:18px}
+.intro-p{font-size:16px;color:rgba(255,255,255,.6);max-width:720px;line-height:1.75}
+
+/* ── SECTION DIVIDER ── */
+.sec-div{display:flex;align-items:center;gap:16px;margin:48px 0 24px}
+.sec-div:first-child{margin-top:0}
+.sec-lbl{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
+.sec-rule{flex:1;height:1px;background:var(--bd)}
+
+/* ── BODY ── */
+.body{padding:48px}
+.body-p{font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:18px}
+.footnote{font-size:14px;color:var(--t3);padding-top:16px;border-top:1px solid var(--bd);line-height:1.5;margin-top:32px}
+
+/* ── STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:32px}
+.stat-cell{background:var(--wh);padding:32px 28px}
+.stat-num{font-size:56px;font-weight:300;color:var(--t1);line-height:1;margin-bottom:10px}
+.stat-num .u{font-size:28px;color:var(--g)}
+.stat-lbl{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:8px;line-height:1.4}
+.stat-desc{font-size:14px;color:var(--t2);line-height:1.6}
+
+/* ── BAR CHART ── */
+.chart-box{background:var(--bg);border:1px solid var(--bd);padding:32px;margin-bottom:32px}
+.chart-title{font-size:18px;font-weight:600;color:var(--t1);margin-bottom:6px}
+.chart-sub{font-size:14px;color:var(--t3);margin-bottom:28px}
+.bar-rows{display:flex;flex-direction:column;gap:18px}
+.bar-row{display:flex;align-items:center;gap:20px}
+.bar-lbl{font-size:16px;color:var(--t2);width:300px;flex-shrink:0;text-align:right;line-height:1.4}
+.bar-track{flex:1;height:40px;background:#e8e8e8;overflow:hidden;border-radius:2px}
+.bar-fill{height:100%;display:flex;align-items:center;padding-left:14px;font-size:16px;font-weight:600;border-radius:2px}
+.bf-g{background:var(--g);color:var(--wh)}
+.bf-m{background:#555;color:var(--wh)}
+.bf-d{background:#333;color:var(--wh)}
+
+/* ── INSIGHT GRID ── */
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:32px}
+.insight-cell{background:var(--wh);padding:28px}
+.insight-num{font-size:48px;font-weight:300;color:var(--g);line-height:1;margin-bottom:10px}
+.insight-h{font-size:17px;font-weight:600;color:var(--t1);margin-bottom:10px;line-height:1.4}
+.insight-b{font-size:15px;color:var(--t2);line-height:1.65}
+
+/* ── FRAMEWORK GRID ── */
+.fw-header{background:var(--bk);padding:20px 28px;display:flex;align-items:center;justify-content:space-between}
+.fw-header-title{font-size:16px;font-weight:600;color:var(--wh)}
+.fw-header-stat{font-size:15px;font-weight:600;color:var(--g)}
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:32px}
+.fw-cell{background:var(--wh);padding:28px}
+.fw-cell.reshape{border-top:4px solid var(--g)}
+.fw-cell.other{border-top:4px solid var(--bd)}
+.fw-mode{font-size:24px;font-weight:600;color:var(--t1);margin-bottom:4px}
+.fw-gain{font-size:14px;color:var(--g);font-weight:600;margin-bottom:16px}
+.fw-gain.grey{color:var(--t3)}
+.fw-desc{font-size:16px;color:var(--t2);line-height:1.65;margin-bottom:20px}
+.fw-eg-lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.fw-eg{background:var(--bg);border-left:3px solid var(--bd);padding:16px 18px;font-size:15px;color:var(--t2);line-height:1.6}
+.fw-eg.green{border-left-color:var(--g);font-size:15px}
+.fw-eg strong{color:var(--t1);font-weight:600}
+
+/* ── CASE GALLERY ── */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:28px}
+.gc{background:var(--wh);padding:22px 18px;cursor:pointer;border-bottom:4px solid transparent;transition:background .15s}
+.gc:hover{background:var(--bg)}
+.gc.active{border-bottom-color:var(--g)}
+.gc-ind{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.gc-name{font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px}
+.gc-tag{font-size:13px;color:var(--t2);margin-bottom:16px;line-height:1.4}
+.gc-metrics{display:flex;flex-direction:column;gap:6px}
+.gc-m{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--bd);padding-top:6px}
+.gc-v{font-size:19px;font-weight:600;color:var(--t1)}
+.gc-l{font-size:12px;color:var(--t3)}
+
+/* ── CASE DETAIL ── */
+.cd{border:1px solid var(--bd);display:none}
+.cd.open{display:block}
+.cd-head{background:var(--bk);padding:28px 36px 0}
+.cd-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.cd-name{font-family:var(--serif);font-size:30px;color:var(--wh)}
+.cd-sub{font-size:14px;color:#888;margin-top:4px}
+.cd-pill{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;background:rgba(0,154,68,.2);color:var(--g);border:1px solid rgba(0,154,68,.3)}
+.arc-tabs{display:flex;border-top:1px solid rgba(255,255,255,.1)}
+.arc-tab{flex:1;padding:18px 12px 16px;font-size:14px;font-weight:500;letter-spacing:.05em;text-align:center;text-transform:uppercase;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;background:none;border-left:none;border-right:none;border-top:none}
+.arc-tab:hover{color:rgba(255,255,255,.8)}
+.arc-tab.active{color:var(--wh);border-bottom-color:var(--g)}
+.arc-body{padding:36px;min-height:300px}
+
+/* Arc content helpers */
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:28px}
+.mc{background:var(--wh);padding:24px;border-top:4px solid var(--g)}
+.mc-lbl{font-size:13px;color:var(--t3);margin-bottom:10px;line-height:1.4}
+.mc-val{font-size:36px;font-weight:300;color:var(--t1);margin-bottom:8px;line-height:1}
+.mc-ctx{font-size:14px;color:var(--t2);line-height:1.6}
+
+.ms-list{display:flex;flex-direction:column}
+.ms-item{display:flex;gap:22px}
+.ms-conn{width:22px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.ms-dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex-shrink:0}
+.ms-ln{flex:1;width:2px;background:var(--bd);margin-top:5px;min-height:16px}
+.ms-content{padding-bottom:26px;flex:1}
+.ms-yr{font-size:13px;font-weight:600;color:var(--g);margin-bottom:5px;letter-spacing:.04em}
+.ms-t{font-size:16px;color:var(--t2);line-height:1.65}
+
+.ob-list{display:flex;flex-direction:column;gap:14px}
+.ob{background:var(--bg);border-left:4px solid var(--bd);padding:16px 18px}
+.ob.people{border-left-color:var(--g)}
+.ob-h{font-size:16px;font-weight:600;color:var(--t1);margin-bottom:6px}
+.ob-t{font-size:15px;color:var(--t2);line-height:1.65}
+
+.sf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:24px}
+.sf-col{background:var(--wh);padding:20px 22px}
+.sf-col-hd{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.sf-col-hd.green{color:var(--g)}
+.sf-org{background:var(--bg);border:1px solid var(--bd);padding:16px 18px;margin-top:16px}
+.sf-org-lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:8px}
+.sf-org-t{font-size:14px;color:var(--t2);line-height:1.65}
+
+/* ── KEY INSIGHTS ACROSS CASES ── */
+.cross-box{background:var(--bk);padding:40px 48px;margin-top:32px}
+.cross-h{font-size:22px;font-weight:600;color:var(--wh);margin-bottom:28px}
+.cross-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
+.cross-card{background:#1a1a1a;padding:22px;border-top:4px solid var(--g)}
+.cross-num{font-size:36px;font-weight:300;color:var(--g);margin-bottom:8px}
+.cross-sf{font-size:17px;font-weight:600;color:var(--wh);margin-bottom:8px;line-height:1.4}
+.cross-t{font-size:15px;color:#999;line-height:1.6}
+
+
+
+
+/* ── SCORECARD TAB ── */
+.sc-group-hd{background:var(--bk);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.sc-group-lbl{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:4px}
+.sc-cell{background:var(--wh);padding:24px}
+.sc-cell.focus{border:2px solid #e8a020}
+.sc-cell-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.sc-crit{font-size:16px;font-weight:600;color:var(--t1);line-height:1.3;max-width:85%}
+.sc-arrow{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;line-height:1}
+.sc-arrow.up{background:var(--g);color:var(--wh)}
+.sc-arrow.side{background:#888;color:var(--wh)}
+.sc-desc{font-size:13px;color:var(--t3);margin-bottom:12px;line-height:1.4}
+.sc-note{font-size:15px;color:var(--t2);background:var(--bg);padding:10px 12px;line-height:1.55}
+.sc-note.focus-note{background:#fffbf2;font-size:15px}
+.sc-focus-badge{font-size:11px;font-weight:600;padding:3px 8px;background:#fef3d6;color:#8a6010;border:1px solid #f0c040;display:inline-block;margin-bottom:8px}
+.sc-legend{display:flex;gap:24px;align-items:center;padding:14px 0 24px;flex-wrap:wrap}
+.sc-obs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:4px}
+.sc-obs{background:var(--bg);border:1px solid var(--bd);padding:20px;border-top:4px solid var(--g)}
+.sc-obs-h{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:8px}
+.sc-obs-t{font-size:14px;color:var(--t2);line-height:1.65}
+
+/* ── IMPLICATIONS TAB ── */
+.impl-list{display:flex;flex-direction:column;gap:2px}
+.impl-item{background:var(--wh);padding:32px 40px;border-left:5px solid var(--g);display:flex;gap:28px;align-items:flex-start}
+.impl-num{font-size:44px;font-weight:300;color:var(--g);line-height:1;flex-shrink:0;width:52px}
+.impl-content{flex:1}
+.impl-h{font-size:22px;font-weight:600;color:var(--t1);margin-bottom:12px;line-height:1.3}
+.impl-p{font-size:17px;color:var(--t2);line-height:1.75;margin-bottom:14px}
+.impl-link{background:var(--bg);border:1px solid var(--bd);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.6}
+.impl-link-lbl{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.impl-green-band{background:var(--g);padding:32px 40px;display:flex;gap:36px;align-items:flex-start;margin-top:2px}
+.igb-lbl{font-size:15px;font-weight:600;color:var(--wh);width:220px;flex-shrink:0;line-height:1.5;padding-right:36px;border-right:1px solid rgba(255,255,255,.3)}
+.igb-txt{flex:1;font-size:15px;color:rgba(255,255,255,.85);line-height:1.75}
+
+/* ── CHEVRON PROGRESS SECTION ── */
+.chev-intro{background:var(--bg);border:1px solid var(--bd);padding:32px 40px;margin-bottom:2px}
+.chev-intro-h{font-size:22px;font-weight:600;color:var(--t1);margin-bottom:12px}
+.chev-intro-p{font-size:16px;color:var(--t2);line-height:1.75}
+.chev-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:28px}
+.chev-kpi{background:var(--wh);padding:22px}
+.chev-kpi-val{font-size:30px;font-weight:300;color:var(--t1);margin-bottom:6px}
+.chev-kpi-val.green{color:var(--g)}
+.chev-kpi-val.amber{color:#c07810}
+.chev-kpi-lbl{font-size:13px;color:var(--t3);line-height:1.4}
+
+@media(max-width:960px){
+ .mast,.nav,.body,.intro{padding-left:20px;padding-right:20px}
+ .stat-grid,.insight-grid,.fw-grid,.metric-row,.sc-grid,.cross-grid,.sc-obs-grid{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .bar-lbl{width:180px}
+ .sf-grid{grid-template-columns:1fr}
+ .chev-kpi-row{grid-template-columns:1fr 1fr}
+}
+
+/* ── MOCKUP STYLES ── */
+.fsp-shell{background:#0a1220;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #1e3050;margin-bottom:16px}
+.fsp-bar{background:#0d1a2e;border-bottom:1px solid #1e3050;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.fsp-bar-t{font-size:13px;font-weight:600;color:#7ab3e0;letter-spacing:.07em;text-transform:uppercase}
+.fsp-kpi-row{display:flex;border-bottom:1px solid #1e3050}
+.fsp-kpi{flex:1;padding:10px 12px;border-right:1px solid #1e3050;text-align:center}
+.fsp-kpi:last-child{border-right:none}
+.fsp-kpi-v{font-size:20px;font-weight:300;color:#00cc66}
+.fsp-kpi-l{font-size:12px;color:#6a90b0;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.fsp-main{display:grid;grid-template-columns:1fr 360px;height:380px}
+.fsp-map{background:#071018;border-right:1px solid #1e3050;position:relative;overflow:hidden}
+.fsp-rp{background:#0a1220;display:flex;flex-direction:column}
+.fsp-rp-hd{padding:10px 14px;border-bottom:1px solid #1e3050;font-size:11px;font-weight:600;color:#4a8fc0;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+.fsp-badge{background:#1a3a5a;color:#7ab3e0;font-size:10px;padding:2px 8px;border-radius:8px}
+.fsp-rlist{flex:1;overflow-y:auto;padding:8px;max-height:380px}
+.fsp-ri{background:#0d1a2e;border:1px solid #1e3050;border-radius:3px;margin-bottom:6px;cursor:pointer;transition:border-color .15s}
+.fsp-ri:hover{border-color:#2a5080}
+.fsp-ri.acc{border-color:#1a6a3a;background:#0a1e14}
+.fsp-ri.ovr{border-color:#5a3a1a;background:#1a120a}
+.fsp-ri-top{padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start}
+.fsp-ri-title{font-size:13px;font-weight:600;color:#c8d8e8}
+.fsp-ri-val{font-size:13px;color:#00cc66;font-weight:600;white-space:nowrap;margin-left:8px}
+.fsp-ri-sub{font-size:12px;color:#7a9aaa;margin-top:3px}
+.fsp-ri-det{padding:0 12px 10px;display:none;border-top:1px solid #1a2840;max-height:200px;overflow-y:auto}
+.fsp-ri-det.show{display:block;padding-top:10px}
+.fsp-reason{font-size:13px;color:#8ab0c8;line-height:1.6;margin-bottom:8px}
+.fsp-conf{display:flex;align-items:center;gap:8px;margin-top:6px}
+.fsp-conf-bar{flex:1;height:4px;background:#1a2840;border-radius:2px;overflow:hidden}
+.fsp-conf-fill{height:100%;background:#4a9fd4}
+.fsp-conf-lbl{font-size:11px;color:#3a5070;white-space:nowrap}
+.fsp-acts{display:flex;gap:8px;margin-top:10px}
+.fsp-btn{font-size:12px;padding:5px 14px;border-radius:2px;cursor:pointer;font-weight:600;border:none}
+.fsp-btn.acc{background:#1a5a30;color:#60cc80}
+.fsp-btn.ovr{background:#3a2010;color:#c07030}
+.fsp-pill{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:600;display:inline-block;margin-left:6px}
+.fsp-pill.pend{background:rgba(74,159,212,.15);color:#4a9fd4;border:1px solid rgba(74,159,212,.3)}
+.fsp-pill.acc{background:rgba(0,204,102,.15);color:#00cc66;border:1px solid rgba(0,204,102,.3)}
+.fsp-pill.ovr{background:rgba(180,90,30,.15);color:#c0702a;border:1px solid rgba(180,90,30,.3)}
+.fsp-foot{background:#0d1a2e;border-top:1px solid #1e3050;padding:7px 16px;font-size:11px;color:#2a4060;display:flex;justify-content:space-between}
+
+/* JD mockup */
+.jd-shell{background:#f0f2f0;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #c0d0b8;margin-bottom:16px}
+.jd-bar{background:#1a3a10;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.jd-bar-t{font-size:13px;font-weight:600;color:#80bb50;letter-spacing:.06em}
+.jd-kpis{display:flex;background:#fff;border-bottom:1px solid #c8d8c0}
+.jd-kpi{flex:1;padding:9px 12px;border-right:1px solid #d0e0c8;text-align:center}
+.jd-kpi:last-child{border-right:none}
+.jd-kpi-v{font-size:18px;font-weight:300;color:#2a6a10}
+.jd-kpi-l{font-size:10px;color:#6a8a60;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.jd-main{display:grid;grid-template-columns:1fr 300px;min-height:340px}
+.jd-field-area{background:#0a1808;border-right:1px solid #1a3010}
+.jd-fhd{background:#0d2010;padding:9px 14px;border-bottom:1px solid #1a3010;display:flex;justify-content:space-between;align-items:center}
+.jd-fhd-t{font-size:11px;font-weight:600;color:#3a7a28;text-transform:uppercase;letter-spacing:.06em}
+.jd-fhd-s{font-size:11px;color:#205818}
+.jd-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;padding:10px;position:relative}
+.jd-cell{height:24px;border-radius:2px;cursor:pointer;transition:background .3s;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;position:relative}
+.jd-cell.crop{background:#0d2e12;border:1px solid #1a4a1a;color:#3a7a38}
+.jd-cell.weed{background:#2a0d0a;border:1px solid #4a1810;color:#7a3028}
+.jd-cell.scanning{background:#162a12;border:1px solid #2a5a20;animation:jscan .5s ease-in-out infinite alternate}
+@keyframes jscan{0%{opacity:.4}100%{opacity:1}}
+.jd-cell.sprayed{background:#320d08;border:1px solid #7a2018}
+.jd-cell:hover::after{content:attr(data-tip);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:#0d2010;color:#80cc60;font-size:10px;padding:4px 8px;border-radius:2px;white-space:nowrap;z-index:10;pointer-events:none}
+.jd-scanbar{position:absolute;left:10px;right:10px;height:2px;background:rgba(60,180,40,.5);pointer-events:none}
+.jd-side{background:#fff;display:flex;flex-direction:column}
+.jd-ss{border-bottom:1px solid #e0ead8}
+.jd-sh{padding:9px 12px;font-size:11px;font-weight:600;color:#3a6a28;text-transform:uppercase;letter-spacing:.06em;background:#f4f9f0}
+.jd-feed{max-height:130px;overflow-y:auto;padding:2px 0}
+.jd-di{display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid #f0f8e8;font-size:11px}
+.jd-dd{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.jd-dd.crop{background:#3a9040}
+.jd-dd.weed{background:#cc3828}
+.jd-dt{color:#4a5840;flex:1}
+.jd-da{font-size:10px;font-weight:600}
+.jd-da.crop{color:#2a7828}
+.jd-da.weed{color:#cc3828}
+.jd-sav{padding:12px}
+.jd-sv{display:flex;justify-content:space-between;margin-bottom:6px}
+.jd-sl{font-size:13px;color:#4a5a40}
+.jd-svv{font-size:15px;font-weight:600;color:#2a6a18}
+.jd-sbar{height:5px;background:#e0e8d8;border-radius:2px;overflow:hidden;margin-bottom:4px}
+.jd-sfill{height:100%;background:#3a9028;transition:width .8s ease}
+.jd-model{padding:12px;flex:1}
+.jd-mrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.jd-ml{font-size:12px;color:#4a6038;width:70px;flex-shrink:0}
+.jd-mb{flex:1;height:6px;background:#e0e8d8;border-radius:3px;overflow:hidden}
+.jd-mf{height:100%;border-radius:3px}
+.jd-mf.corn{background:#4a9028}
+.jd-mf.soy{background:#2a7848}
+.jd-mf.wheat{background:#7a8818}
+.jd-mp{font-size:12px;color:#3a6028;min-width:32px;text-align:right}
+.jd-foot{background:#1a3a10;padding:7px 14px;font-size:11px;color:#2a5818;display:flex;justify-content:space-between}
+
+/* Foxconn mockup */
+.fx-shell{background:#080c16;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #182038;margin-bottom:16px}
+.fx-bar{background:#0c1224;border-bottom:1px solid #182038;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.fx-bar-t{font-size:13px;font-weight:600;color:#5080c8;letter-spacing:.07em}
+.fx-kpis{display:flex;background:#0c1224;border-bottom:1px solid #182038}
+.fx-kpi{flex:1;padding:9px 12px;border-right:1px solid #182038;text-align:center}
+.fx-kpi:last-child{border-right:none}
+.fx-kpi-v{font-size:18px;font-weight:300;color:#4080c0}
+.fx-kpi-l{font-size:10px;color:#304058;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.fx-main{display:grid;grid-template-columns:1fr 320px;min-height:360px}
+.fx-floor{background:#060a10;padding:12px;border-right:1px solid #182038}
+.fx-floor-hd{font-size:11px;color:#204050;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;font-weight:600}
+.fx-lines{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fx-line{background:#0c1428;border:1px solid #182038;border-radius:3px;padding:10px;cursor:pointer;transition:all .2s}
+.fx-line:hover{border-color:#2a3860}
+.fx-line.selected{border-color:#3a60a8;background:#0c1830}
+.fx-lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.fx-lname{font-size:12px;font-weight:600;color:#7898b8}
+.fx-sdot{width:8px;height:8px;border-radius:50%}
+.fx-sdot.ok{background:#00aa66}
+.fx-sdot.warn{background:#d07828;animation:fxb 1s ease-in-out infinite}
+.fx-sdot.issue{background:#c02828;animation:fxb .6s ease-in-out infinite}
+@keyframes fxb{0%,100%{opacity:1}50%{opacity:.2}}
+.fx-ltask{font-size:11px;color:#3a5070;margin-bottom:5px;line-height:1.3}
+.fx-agents{display:flex;gap:3px;flex-wrap:wrap}
+.fx-ab{font-size:9px;padding:2px 5px;border-radius:2px;border:1px solid transparent;font-weight:600}
+.fx-ab.s{background:rgba(0,160,90,.12);color:#00a060;border-color:rgba(0,160,90,.25)}
+.fx-ab.q{background:rgba(60,110,200,.12);color:#3a70c8;border-color:rgba(60,110,200,.25)}
+.fx-ab.e{background:rgba(190,130,30,.12);color:#be8228;border-color:rgba(190,130,30,.25)}
+.fx-ab.t{background:rgba(110,70,210,.12);color:#8050d8;border-color:rgba(110,70,210,.25)}
+.fx-lrate{display:flex;align-items:center;gap:4px;margin-top:5px}
+.fx-lrbar{flex:1;height:3px;background:#182038;border-radius:2px;overflow:hidden}
+.fx-lrfill{height:100%;background:#00aa66}
+.fx-lrtxt{font-size:9px;color:#2a4050;white-space:nowrap}
+.fx-right{background:#080c16;display:flex;flex-direction:column;overflow:hidden}
+.fx-rtabs{display:flex;border-bottom:1px solid #182038}
+.fx-rtab{flex:1;padding:10px;font-size:12px;color:#304060;text-align:center;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-left:none;border-right:none;border-top:none;font-weight:500}
+.fx-rtab.active{color:#6090d0;border-bottom-color:#4070c0}
+.fx-panel{display:none;flex:1;flex-direction:column;overflow:hidden}
+.fx-panel.active{display:flex}
+.fx-feed{flex:1;overflow-y:auto;padding:6px}
+.fx-di{display:flex;gap:6px;padding:5px 6px;border-bottom:1px solid #0c1420;font-size:11px;align-items:flex-start}
+.fx-dtype{font-size:9px;padding:2px 5px;border-radius:2px;white-space:nowrap;flex-shrink:0;margin-top:1px;font-weight:600}
+.fx-dtype.s{background:rgba(0,160,90,.15);color:#00a060}
+.fx-dtype.q{background:rgba(60,110,200,.15);color:#3a70c8}
+.fx-dtype.e{background:rgba(190,130,30,.15);color:#be8228}
+.fx-dtxt{color:#4a6080;flex:1;line-height:1.4}
+.fx-dauto{font-size:10px;color:#2a5040;white-space:nowrap}
+.fx-feed-foot{padding:6px 10px;border-top:1px solid #182038;font-size:11px;color:#2a4050;text-align:center}
+.fx-twin{flex:1;overflow-y:auto;padding:12px}
+.fx-twin-hd{font-size:13px;font-weight:600;color:#5080c0;margin-bottom:10px}
+.fx-tc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.fx-tcol{background:#0c1428;border:1px solid #182038;border-radius:2px;padding:10px}
+.fx-tcol-hd{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #182038}
+.fx-tcol-hd.virt{color:#8050d8}
+.fx-tcol-hd.act{color:#00aa66}
+.fx-trow{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #0a1020;font-size:11px}
+.fx-trow:last-child{border-bottom:none}
+.fx-tl{color:#304058}
+.fx-tv{font-weight:600}
+.fx-tv.ok{color:#00aa66}
+.fx-tv.diff{color:#d07828}
+.fx-insight{background:#0c1020;border:1px solid #18285a;border-radius:2px;padding:10px}
+.fx-insight-lbl{font-size:10px;font-weight:600;color:#4060a0;margin-bottom:4px}
+.fx-insight-txt{font-size:11px;color:#4a6080;line-height:1.5}
+.fx-foot{background:#0c1224;border-top:1px solid #182038;padding:7px 16px;font-size:11px;color:#2a4050;display:flex;justify-content:space-between}
+
+/* Penske mockup */
+.pk-shell{background:#fafaf8;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #dedad4;margin-bottom:16px}
+.pk-bar{background:#1a1a18;border-bottom:1px solid #333330;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.pk-bar-t{font-size:13px;font-weight:600;color:#e8a840;letter-spacing:.07em;text-transform:uppercase}
+.pk-kpis{display:flex;background:#fff;border-bottom:1px solid #e0ddd8}
+.pk-kpi{flex:1;padding:9px 12px;border-right:1px solid #e0ddd8;text-align:center}
+.pk-kpi:last-child{border-right:none}
+.pk-kpi-v{font-size:18px;font-weight:300;color:#c47a20}
+.pk-kpi-l{font-size:10px;color:#8a8278;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.pk-main{display:grid;grid-template-columns:1fr 300px;min-height:340px}
+.pk-fleet{background:#f2f0ec;padding:12px;border-right:1px solid #e0ddd8;overflow:hidden}
+.pk-fleet-hd{font-size:11px;color:#5a5650;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;font-weight:600}
+.pk-truck-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:12px}
+.pk-truck{width:100%;aspect-ratio:2;border-radius:2px;cursor:pointer;transition:all .3s;position:relative}
+.pk-truck.normal{background:#d8e4f0;border:1px solid #a8c0d8}
+.pk-truck.saving{background:#c8e8d0;border:1px solid #80b890}
+.pk-truck.alert{background:#f0d8b0;border:1px solid #c89040}
+.pk-truck.idle{background:#f0c890;border:1px solid #c87820;animation:pk-idle 2s ease-in-out infinite}
+@keyframes pk-idle{0%,100%{opacity:1}50%{opacity:.5}}
+.pk-truck:hover::after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:#1a1a18;color:#f0b840;font-size:10px;padding:4px 8px;border-radius:2px;white-space:nowrap;z-index:10;pointer-events:none}
+.pk-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pk-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:#5a5650}
+.pk-leg-dot{width:10px;height:10px;border-radius:2px}
+.pk-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pk-metric{background:#fff;border:1px solid #e0ddd8;border-radius:3px;padding:8px 10px;text-align:center;border-top:3px solid #c47a20}
+.pk-mv{font-size:18px;font-weight:300;color:#c47a20}
+.pk-ml{font-size:10px;color:#8a8278;margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.pk-side{background:#fafaf8;display:flex;flex-direction:column}
+.pk-sh{padding:9px 12px;font-size:11px;font-weight:600;color:#c47a20;text-transform:uppercase;letter-spacing:.06em;background:#1a1a18;border-bottom:1px solid #333330}
+.pk-rec-list{flex:1;overflow-y:auto;padding:8px}
+.pk-rec{background:#fff;border:1px solid #e0ddd8;border-radius:3px;padding:10px 12px;margin-bottom:6px;cursor:pointer;transition:border-color .15s}
+.pk-rec:hover{border-color:#c47a20}
+.pk-rec.acted{border-color:#80b890;background:#f0f9f4}
+.pk-rec-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pk-rec-title{font-size:12px;font-weight:600;color:#1a1a18;line-height:1.3}
+.pk-rec-save{font-size:12px;color:#c47a20;font-weight:600;white-space:nowrap;margin-left:8px}
+.pk-rec-sub{font-size:11px;color:#8a8278;margin-top:3px}
+.pk-rec-det{display:none;padding-top:8px;border-top:1px solid #e8e4de;margin-top:8px}
+.pk-rec-det.show{display:block}
+.pk-rec-reason{font-size:11px;color:#5a5650;line-height:1.5;margin-bottom:8px}
+.pk-excel{background:#f2f8f2;border:1px solid #c0d8c0;border-radius:2px;padding:8px;margin-bottom:8px}
+.pk-excel-lbl{font-size:10px;color:#3a6a38;margin-bottom:4px;font-weight:600}
+.pk-excel-row{display:flex;gap:8px;font-size:10px;color:#4a7050;margin-bottom:2px}
+.pk-excel-cell{background:#e8f4ea;padding:2px 6px;border-radius:1px;min-width:60px}
+.pk-act-btn{font-size:12px;padding:5px 14px;background:#2a6a38;color:#fff;border:none;border-radius:2px;cursor:pointer;font-weight:600}
+.pk-act-btn:hover{background:#1e5228}
+.pk-foot{background:#f0ede8;border-top:1px solid #dedad4;padding:7px 16px;font-size:11px;color:#8a8278;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="mast">
+ <div class="mast-l">
+ <div class="mast-title">Scaling AI in Industrial Enterprises</div>
+ <div class="mast-meta">For MKW Eyes Only &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Privileged and Confidential</div>
+ </div>
+ <div class="mast-logo"><span class="bcg-logo">BCG</span></div>
+</div>
+
+<nav class="nav">
+ <button class="nav-btn active" onclick="showTab('t1',this)">The AI value gap</button>
+ <button class="nav-btn" onclick="showTab('t2',this)">Industrial leaders</button>
+ <button class="nav-btn" onclick="showTab('t3',this)">Implications for Chevron</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+ TAB 1 — THE AI VALUE GAP
+══════════════════════════════════════════════ -->
+<div class="panel active" id="t1">
+ <div class="intro">
+ <div class="intro-tag">Context</div>
+ <h1 class="intro-h">Enterprise AI investment is accelerating sharply — but most companies, in industrial sectors, have yet to demonstrate scaled, measurable returns.</h1>
+ <p class="intro-p">BCG research across 2,360+ executives and 1,250+ companies reveals a widening gap between intent and outcomes — and a clear pattern among the companies that have broken through.</p>
+ </div>
+ <div class="body">
+
+ <div class="sec-div"><span class="sec-lbl">1. Companies are ramping investment</span><span class="sec-rule"></span></div>
+ <div class="stat-grid">
+ <div class="stat-cell">
+ <div class="stat-num">2<span class="u">×</span></div>
+ <div class="stat-lbl">Planned increase in corporate AI spending in 2026</div>
+ <div class="stat-desc">Companies plan to spend ~1.7% of revenues on AI in 2026, up from 0.8% in 2025. 94% plan to continue investing even if initiatives fail to show immediate returns.</div>
+ </div>
+ <div class="stat-cell">
+ <div class="stat-num">30<span class="u">%+</span></div>
+ <div class="stat-lbl">of CEO AI budgets now directed to agentic AI</div>
+ <div class="stat-desc">Commitment is shifting from foundational GenAI toward agentic systems — AI that takes action autonomously across operations rather than assisting individual tasks.</div>
+ </div>
+ <div class="stat-cell">
+ <div class="stat-num">3.6<span class="u">×</span></div>
+ <div class="stat-lbl">Higher three-year TSR for companies that have scaled AI</div>
+ <div class="stat-desc">AI leaders show 1.7× higher revenue growth and 1.6× higher EBIT margins than peers. They scale AI across three times more functional areas and reach full production twice as fast. They are scaling five times more broadly and twice as fast. The gap is widening.</div>
+ </div>
+ </div>
+
+ <div class="sec-div"><span class="sec-lbl">2. Three modes of AI value creation — and why mode matters</span><span class="sec-rule"></span></div>
+ <p class="body-p">BCG research identifies three distinct ways companies create value from AI. Leaders allocate more than 80% of AI investment to Reshape and Invent. Most companies do the opposite — concentrating on Deploy-level pilots that generate incremental rather than transformative returns. The distinction matters: a drilling engineer who uses an AI tool to check their calculations is Deploy. A drilling workflow rebuilt so AI generates the integrated well plan and the engineer reviews and approves it is Reshape — the work itself is fundamentally different.</p>
+
+ <div style="border:1px solid var(--bd);margin-bottom:32px">
+ <div class="fw-header">
+ <span class="fw-header-title">Deploy · Reshape · Invent</span>
+ <span class="fw-header-stat">Leaders: 80%+ of AI investment in Reshape and Invent</span>
+ </div>
+ <div class="fw-grid" style="border:none;margin:0">
+ <div class="fw-cell other">
+ <div class="fw-mode">Deploy</div>
+ <div class="fw-gain grey">10–20% productivity improvement</div>
+ <div class="fw-desc">Integrate AI into existing workflows to improve individual productivity. Value is real but incremental — AI runs alongside existing processes without fundamentally changing them.</div>
+ <div class="fw-eg-lbl">Industrial example</div>
+ <div class="fw-eg"><strong>GM used Autodesk Fusion's AI generative design feature</strong> — already embedded in their existing CAD software — to redesign a seat bracket. Engineers defined the load and material constraints; the AI generated and evaluated thousands of structural options. Result: 8 components replaced by one part that is 40% lighter and 20% stronger. The engineering workflow was unchanged; the AI accelerated one step within it.</div>
+ </div>
+ <div class="fw-cell reshape">
+ <div class="fw-mode">Reshape</div>
+ <div class="fw-gain">30–50% efficiency improvement</div>
+ <div class="fw-desc">Fundamentally redesign core workflows end-to-end, with AI at the centre of how decisions are made — not layered on top. The workflow looks materially different; the AI is not optional.</div>
+ <div class="fw-eg-lbl">Industrial example</div>
+ <div class="fw-eg green"><strong>Rio Tinto replaced the entire scheduling workflow</strong> that coordinates 1 million tons of iron ore per day across mines, rail, and ports. The 30-year-old Oracle system and its associated processes were rebuilt around an AI optimization engine. Schedulers no longer work in legacy tools and consult AI separately — they work inside an AI-native platform that generates every recommendation in real time. Result: at least $1B in operational value — measured as the net present value of incremental cash flows from throughput gains and margin improvement — with a 3-month payback on the initial investment.</div>
+ </div>
+ <div class="fw-cell other">
+ <div class="fw-mode">Invent</div>
+ <div class="fw-gain grey">New business models and revenue streams</div>
+ <div class="fw-desc">Use AI to create entirely new products, services, or business models that did not previously exist. This stage typically follows — and is funded by — gains generated through Reshape.</div>
+ <div class="fw-eg-lbl">Industrial example</div>
+ <div class="fw-eg"><strong>John Deere created a new recurring revenue stream that did not exist before AI.</strong> By connecting 1M+ machines to the Operations Center platform, Deere now sells data and software subscriptions to farmers — separate from equipment sales. Each additional acre improves model performance across the entire fleet, making the platform more valuable with scale. This is a business model Deere did not have ten years ago.</div>
+ </div>
+ </div>
+ </div>
+
+ <div class="sec-div"><span class="sec-lbl">3. Most companies have not unlocked scaled value</span><span class="sec-rule"></span></div>
+ <div class="chart-box">
+ <div class="chart-title">Most companies are still early in their AI journey despite significant spend</div>
+ <div class="chart-sub">BCG Build for the Future 2025 — 1,250+ CxOs across 68 countries</div>
+ <div class="bar-rows">
+ <div class="bar-row"><div class="bar-lbl">Scaling with measurable returns</div><div class="bar-track"><div class="bar-fill bf-g" style="width:5%">5%</div></div></div>
+ <div class="bar-row"><div class="bar-lbl">Actively scaling, beginning to see value</div><div class="bar-track"><div class="bar-fill bf-m" style="width:35%">35%</div></div></div>
+ <div class="bar-row"><div class="bar-lbl">Early stage — limited measurable value to date</div><div class="bar-track"><div class="bar-fill bf-d" style="width:60%">60%</div></div></div>
+ </div>
+ </div>
+
+ <div class="sec-div"><span class="sec-lbl">4. The challenge is compounded in industrial enterprises</span><span class="sec-rule"></span></div>
+ <div class="insight-grid">
+ <div class="insight-cell">
+ <div class="insight-num">&lt;10%</div>
+ <div class="insight-h">of manufacturing companies are using AI at scale today</div>
+ <div class="insight-b">Even the most common industrial AI applications — quality control, predictive maintenance — have reached full deployment in 25% or fewer of companies surveyed. Research shows 88% of industrial executives cite lack of AI infrastructure — clean data pipelines, MLOps tooling, and cloud deployment — as a major barrier, and 92% cite people and organizational gaps.</div>
+ </div>
+ <div class="insight-cell">
+ <div class="insight-num">25%</div>
+ <div class="insight-h">of industrial AI use cases reach full production — even among companies that have started</div>
+ <div class="insight-b">Three in four industrial AI initiatives stall before reaching full production scale. Industrial companies face structural barriers that services companies do not: deeply embedded SOPs and safety protocols make workflow redesign slower; field-based workforces have lower digital literacy and higher change resistance; and thin margins in many industrial sectors reduce tolerance for failed experiments. The primary barriers are organizational, not technical.</div>
+ </div>
+ <div class="insight-cell">
+ <div class="insight-num">&lt;15%</div>
+ <div class="insight-h">of industrial workforces planned for AI upskilling — the lowest of any sector</div>
+ <div class="insight-b">Chemical, machinery, and industrial goods firms plan to train fewer than 15% of employees on AI vs. 55% for software companies. Industrial AI must work at the field and asset level — where digital literacy and change resistance are typically highest and where failure has direct safety and production consequences.</div>
+ </div>
+ </div>
+
+ <div class="footnote">Sources: BCG AI Radar 2026 (n=2,360 executives, 16 markets); BCG Build for the Future 2025 (n=1,250 CxOs, 68 countries); BCG-WEF AI-Powered Industrial Operations; BCG "Closing the AI Impact Gap" 2025; Autodesk / General Motors generative design documentation; BCG "$200B Agentic AI Opportunity" 2026.</div>
+ </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+ TAB 2 — INDUSTRIAL LEADERS
+══════════════════════════════════════════════ -->
+<div class="panel" id="t2">
+ <div class="intro">
+ <div class="intro-tag">Industrial leaders</div>
+ <h2 class="intro-h">There are industrial companies scaling AI. Here are four that have done it well — what they built, how they did it, and what made the difference.</h2>
+ <p class="intro-p">Select a company to explore the value delivered, how AI did it, and what enabled them to scale.</p>
+ </div>
+ <div class="body">
+ <div class="gallery">
+ <div class="gc active" id="gc-rt" onclick="selCase('rt')">
+ <div class="gc-ind">Mining</div>
+ <div class="gc-name">Rio Tinto</div>
+ <div class="gc-tag">AI scheduling platform across the world's largest iron ore supply chain</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">$1B+</span><span class="gc-l">Enterprise value delivered</span></div>
+ <div class="gc-m"><span class="gc-v">3 months</span><span class="gc-l">Payback period</span></div>
+ </div>
+ </div>
+ <div class="gc" id="gc-jd" onclick="selCase('jd')">
+ <div class="gc-ind">Industrial equipment</div>
+ <div class="gc-name">John Deere</div>
+ <div class="gc-tag">Computer vision embedded in a 1M+ machine connected fleet</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">59%</span><span class="gc-l">Herbicide reduction</span></div>
+ <div class="gc-m"><span class="gc-v">5M acres</span><span class="gc-l">2025 season</span></div>
+ </div>
+ </div>
+ <div class="gc" id="gc-fx" onclick="selCase('fx')">
+ <div class="gc-ind">Advanced manufacturing</div>
+ <div class="gc-name">Foxconn</div>
+ <div class="gc-tag">AI agent ecosystem automating high-precision electronics assembly</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">80%</span><span class="gc-l">Decisions automated</span></div>
+ <div class="gc-m"><span class="gc-v">15%</span><span class="gc-l">Cost reduction</span></div>
+ </div>
+ </div>
+ <div class="gc" id="gc-pk" onclick="selCase('pk')">
+ <div class="gc-ind">Fleet logistics</div>
+ <div class="gc-name">Penske</div>
+ <div class="gc-tag">Fleet data platform turning 57B data points into recurring profit</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">$80M</span><span class="gc-l">Annual recurring profit</span></div>
+ <div class="gc-m"><span class="gc-v">1 year</span><span class="gc-l">Pilot to production</span></div>
+ </div>
+ </div>
+
+ </div>
+
+ <!-- ── RIO TINTO ── -->
+ <div class="cd open" id="cd-rt">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">Rio Tinto</div><div class="cd-sub">Iron ore mining — Pilbara, Western Australia</div></div><span class="cd-pill">Reshape</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('rt',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('rt',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('rt',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-rt"></div>
+ </div>
+
+ <!-- ── JOHN DEERE ── -->
+ <div class="cd" id="cd-jd">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">John Deere</div><div class="cd-sub">Agricultural and industrial equipment — global</div></div><span class="cd-pill">Reshape → Invent</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('jd',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('jd',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('jd',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-jd"></div>
+ </div>
+
+ <!-- ── FOXCONN ── -->
+ <div class="cd" id="cd-fx">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">Foxconn</div><div class="cd-sub">Electronics contract manufacturing — global</div></div><span class="cd-pill">Reshape → Invent</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('fx',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('fx',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('fx',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-fx"></div>
+ </div>
+
+ <!-- ── PENSKE ── -->
+ <div class="cd" id="cd-pk">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">Penske</div><div class="cd-sub">Fleet management and truck leasing — North America</div></div><span class="cd-pill">Reshape → Invent</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('pk',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('pk',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('pk',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-pk"></div>
+ </div>
+
+
+ <!-- ── CROSS-CASE SYNTHESIS ── -->
+ <div class="cross-box">
+      <div class="cross-h">What enabled these four companies to scale</div>
+      <div style="display:flex;flex-direction:column;gap:1px;margin-bottom:8px">
+
+        <div style="display:grid;grid-template-columns:280px 1fr;background:var(--bd);border:1px solid var(--bd)">
+          <div style="background:var(--bk);padding:16px 20px;display:flex;align-items:center"><span style="font-size:15px;font-weight:600;color:var(--wh);line-height:1.4">1. Start from a specific operational problem, not an AI capability</span></div>
+          <div style="background:var(--wh);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.65">Every case began with a defined operational problem and a quantified value target set before building. Rio Tinto: scheduling complexity constraining throughput. Penske: 10 years of fleet data sitting unused. Deere: herbicide waste from broadcast application. The financial target preceded the technical design.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:280px 1fr;background:var(--bd);border:1px solid var(--bd)">
+          <div style="background:var(--bk);padding:16px 20px;display:flex;align-items:center"><span style="font-size:15px;font-weight:600;color:var(--wh);line-height:1.4">2. Replace the workflow — do not add a tool to it</span></div>
+          <div style="background:var(--wh);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.65">AI became how the work is done — not a tool workers consult alongside existing processes. Rio Tinto schedulers work inside the AI platform; they do not query it from another system. Deere See &amp; Spray is the machine operation. Foxconn agents make 80% of production decisions directly within the production line.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:280px 1fr;background:var(--bd);border:1px solid var(--bd)">
+          <div style="background:var(--bk);padding:16px 20px;display:flex;align-items:center"><span style="font-size:15px;font-weight:600;color:var(--wh);line-height:1.4">3. Build data foundations first</span></div>
+          <div style="background:var(--wh);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.65">Penske spent several years cleaning 10 years of fleet data before Catalyst AI could be deployed. Rio Tinto spent 15 years building Operations Center infrastructure before FSP was conceived. In every case, data readiness was treated as a prerequisite, not a parallel track.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:280px 1fr;background:var(--bd);border:1px solid var(--bd)">
+          <div style="background:var(--bk);padding:16px 20px;display:flex;align-items:center"><span style="font-size:15px;font-weight:600;color:var(--wh);line-height:1.4">4. Design the AI with the people who will use it</span></div>
+          <div style="background:var(--wh);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.65">Rio Tinto schedulers designed the platform alongside the technical team. Deere embedded agronomists directly in the ML pipeline. Penske built parallel Excel models showing fleet managers exactly how every recommendation was calculated. User trust was engineered into the product, not communicated after launch.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:280px 1fr;background:var(--bd);border:1px solid var(--bd)">
+          <div style="background:var(--bk);padding:16px 20px;display:flex;align-items:center"><span style="font-size:15px;font-weight:600;color:var(--wh);line-height:1.4">5. Treat adoption as a multi-year program</span></div>
+          <div style="background:var(--wh);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.65">Go-live was not the end of the program — it was the beginning of the adoption work. Rio Tinto tracked usage rigorously through three sequential deployments. Penske used three-month pilots as go/no-go gates before committing to scale. Deere retrained its entire dealer network as part of the commercial launch.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:280px 1fr;background:var(--bd);border:1px solid var(--bd)">
+          <div style="background:var(--bk);padding:16px 20px;display:flex;align-items:center"><span style="font-size:15px;font-weight:600;color:var(--wh);line-height:1.4">6. Build internal capability to own the platform permanently</span></div>
+          <div style="background:var(--wh);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.65">Rio Tinto made internal capability build an explicit program objective from day one. Foxconn built FoxBrain — trained on 50 years of manufacturing data — to encode institutional knowledge before engineers retired. Penske built a dedicated software sales and customer success team alongside the platform. In each case, the goal was to reduce external dependency, not extend it.</div>
+        </div>
+
+      </div>
+    </div> html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaling AI in Industrial Enterprises — Chevron</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+ --g:#009a44;--gd:#007a35;--gl:#e8f5ee;
+ --bk:#111;--wh:#fff;
+ --t1:#111;--t2:#444;--t3:#777;
+ --bd:#e0e0e0;--bg:#f7f7f5;
+ --font:'DM Sans',sans-serif;
+ --serif:'DM Serif Display',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--wh);color:var(--t1);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* ── MASTHEAD ── */
+.mast{background:var(--bk);padding:0 48px;display:flex;align-items:stretch;justify-content:space-between;border-bottom:4px solid var(--g);position:sticky;top:0;z-index:200}
+.mast-l{display:flex;flex-direction:column;justify-content:center;padding:16px 0}
+.mast-title{font-size:18px;font-weight:500;color:var(--wh);letter-spacing:.01em}
+.mast-meta{font-size:13px;color:#888;margin-top:3px}
+.mast-logo{display:flex;align-items:center;padding:16px 0 16px 48px;border-left:1px solid #333;margin-left:48px}
+.bcg-logo{font-size:20px;font-weight:600;color:var(--g);letter-spacing:.15em}
+
+/* ── NAV ── */
+.nav{background:var(--wh);border-bottom:1px solid var(--bd);position:sticky;top:67px;z-index:100;display:flex;padding:0 48px;gap:4px}
+.nav-btn{padding:18px 22px 16px;font-size:16px;font-weight:400;color:var(--t3);cursor:pointer;border-bottom:3px solid transparent;background:none;border-left:none;border-right:none;border-top:none;white-space:nowrap;transition:color .15s}
+.nav-btn:hover{color:var(--t1)}
+.nav-btn.active{color:var(--t1);font-weight:600;border-bottom-color:var(--g)}
+
+/* ── PANELS ── */
+.panel{display:none}.panel.active{display:block}
+
+/* ── INTRO BAND ── */
+.intro{background:var(--bk);padding:56px 48px 48px;border-bottom:4px solid var(--g)}
+.intro-tag{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:18px}
+.intro-h{font-family:var(--serif);font-size:36px;font-weight:400;color:var(--wh);line-height:1.25;max-width:780px;margin-bottom:18px}
+.intro-p{font-size:16px;color:rgba(255,255,255,.6);max-width:720px;line-height:1.75}
+
+/* ── SECTION DIVIDER ── */
+.sec-div{display:flex;align-items:center;gap:16px;margin:48px 0 24px}
+.sec-div:first-child{margin-top:0}
+.sec-lbl{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
+.sec-rule{flex:1;height:1px;background:var(--bd)}
+
+/* ── BODY ── */
+.body{padding:48px}
+.body-p{font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:18px}
+.footnote{font-size:14px;color:var(--t3);padding-top:16px;border-top:1px solid var(--bd);line-height:1.5;margin-top:32px}
+
+/* ── STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:32px}
+.stat-cell{background:var(--wh);padding:32px 28px}
+.stat-num{font-size:56px;font-weight:300;color:var(--t1);line-height:1;margin-bottom:10px}
+.stat-num .u{font-size:28px;color:var(--g)}
+.stat-lbl{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:8px;line-height:1.4}
+.stat-desc{font-size:14px;color:var(--t2);line-height:1.6}
+
+/* ── BAR CHART ── */
+.chart-box{background:var(--bg);border:1px solid var(--bd);padding:32px;margin-bottom:32px}
+.chart-title{font-size:18px;font-weight:600;color:var(--t1);margin-bottom:6px}
+.chart-sub{font-size:14px;color:var(--t3);margin-bottom:28px}
+.bar-rows{display:flex;flex-direction:column;gap:18px}
+.bar-row{display:flex;align-items:center;gap:20px}
+.bar-lbl{font-size:16px;color:var(--t2);width:300px;flex-shrink:0;text-align:right;line-height:1.4}
+.bar-track{flex:1;height:40px;background:#e8e8e8;overflow:hidden;border-radius:2px}
+.bar-fill{height:100%;display:flex;align-items:center;padding-left:14px;font-size:16px;font-weight:600;border-radius:2px}
+.bf-g{background:var(--g);color:var(--wh)}
+.bf-m{background:#555;color:var(--wh)}
+.bf-d{background:#333;color:var(--wh)}
+
+/* ── INSIGHT GRID ── */
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:32px}
+.insight-cell{background:var(--wh);padding:28px}
+.insight-num{font-size:48px;font-weight:300;color:var(--g);line-height:1;margin-bottom:10px}
+.insight-h{font-size:17px;font-weight:600;color:var(--t1);margin-bottom:10px;line-height:1.4}
+.insight-b{font-size:15px;color:var(--t2);line-height:1.65}
+
+/* ── FRAMEWORK GRID ── */
+.fw-header{background:var(--bk);padding:20px 28px;display:flex;align-items:center;justify-content:space-between}
+.fw-header-title{font-size:16px;font-weight:600;color:var(--wh)}
+.fw-header-stat{font-size:15px;font-weight:600;color:var(--g)}
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:32px}
+.fw-cell{background:var(--wh);padding:28px}
+.fw-cell.reshape{border-top:4px solid var(--g)}
+.fw-cell.other{border-top:4px solid var(--bd)}
+.fw-mode{font-size:24px;font-weight:600;color:var(--t1);margin-bottom:4px}
+.fw-gain{font-size:14px;color:var(--g);font-weight:600;margin-bottom:16px}
+.fw-gain.grey{color:var(--t3)}
+.fw-desc{font-size:16px;color:var(--t2);line-height:1.65;margin-bottom:20px}
+.fw-eg-lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.fw-eg{background:var(--bg);border-left:3px solid var(--bd);padding:16px 18px;font-size:15px;color:var(--t2);line-height:1.6}
+.fw-eg.green{border-left-color:var(--g);font-size:15px}
+.fw-eg strong{color:var(--t1);font-weight:600}
+
+/* ── CASE GALLERY ── */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:28px}
+.gc{background:var(--wh);padding:22px 18px;cursor:pointer;border-bottom:4px solid transparent;transition:background .15s}
+.gc:hover{background:var(--bg)}
+.gc.active{border-bottom-color:var(--g)}
+.gc-ind{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.gc-name{font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px}
+.gc-tag{font-size:13px;color:var(--t2);margin-bottom:16px;line-height:1.4}
+.gc-metrics{display:flex;flex-direction:column;gap:6px}
+.gc-m{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--bd);padding-top:6px}
+.gc-v{font-size:19px;font-weight:600;color:var(--t1)}
+.gc-l{font-size:12px;color:var(--t3)}
+
+/* ── CASE DETAIL ── */
+.cd{border:1px solid var(--bd);display:none}
+.cd.open{display:block}
+.cd-head{background:var(--bk);padding:28px 36px 0}
+.cd-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.cd-name{font-family:var(--serif);font-size:30px;color:var(--wh)}
+.cd-sub{font-size:14px;color:#888;margin-top:4px}
+.cd-pill{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;background:rgba(0,154,68,.2);color:var(--g);border:1px solid rgba(0,154,68,.3)}
+.arc-tabs{display:flex;border-top:1px solid rgba(255,255,255,.1)}
+.arc-tab{flex:1;padding:18px 12px 16px;font-size:14px;font-weight:500;letter-spacing:.05em;text-align:center;text-transform:uppercase;color:rgba(255,255,255,.4);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;background:none;border-left:none;border-right:none;border-top:none}
+.arc-tab:hover{color:rgba(255,255,255,.8)}
+.arc-tab.active{color:var(--wh);border-bottom-color:var(--g)}
+.arc-body{padding:36px;min-height:300px}
+
+/* Arc content helpers */
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:28px}
+.mc{background:var(--wh);padding:24px;border-top:4px solid var(--g)}
+.mc-lbl{font-size:13px;color:var(--t3);margin-bottom:10px;line-height:1.4}
+.mc-val{font-size:36px;font-weight:300;color:var(--t1);margin-bottom:8px;line-height:1}
+.mc-ctx{font-size:14px;color:var(--t2);line-height:1.6}
+
+.ms-list{display:flex;flex-direction:column}
+.ms-item{display:flex;gap:22px}
+.ms-conn{width:22px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.ms-dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex-shrink:0}
+.ms-ln{flex:1;width:2px;background:var(--bd);margin-top:5px;min-height:16px}
+.ms-content{padding-bottom:26px;flex:1}
+.ms-yr{font-size:13px;font-weight:600;color:var(--g);margin-bottom:5px;letter-spacing:.04em}
+.ms-t{font-size:16px;color:var(--t2);line-height:1.65}
+
+.ob-list{display:flex;flex-direction:column;gap:14px}
+.ob{background:var(--bg);border-left:4px solid var(--bd);padding:16px 18px}
+.ob.people{border-left-color:var(--g)}
+.ob-h{font-size:16px;font-weight:600;color:var(--t1);margin-bottom:6px}
+.ob-t{font-size:15px;color:var(--t2);line-height:1.65}
+
+.sf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:24px}
+.sf-col{background:var(--wh);padding:20px 22px}
+.sf-col-hd{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.sf-col-hd.green{color:var(--g)}
+.sf-org{background:var(--bg);border:1px solid var(--bd);padding:16px 18px;margin-top:16px}
+.sf-org-lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:8px}
+.sf-org-t{font-size:14px;color:var(--t2);line-height:1.65}
+
+/* ── KEY INSIGHTS ACROSS CASES ── */
+.cross-box{background:var(--bk);padding:40px 48px;margin-top:32px}
+.cross-h{font-size:22px;font-weight:600;color:var(--wh);margin-bottom:28px}
+.cross-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
+.cross-card{background:#1a1a1a;padding:22px;border-top:4px solid var(--g)}
+.cross-num{font-size:36px;font-weight:300;color:var(--g);margin-bottom:8px}
+.cross-sf{font-size:17px;font-weight:600;color:var(--wh);margin-bottom:8px;line-height:1.4}
+.cross-t{font-size:15px;color:#999;line-height:1.6}
+
+
+
+
+/* ── SCORECARD TAB ── */
+.sc-group-hd{background:var(--bk);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.sc-group-lbl{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:4px}
+.sc-cell{background:var(--wh);padding:24px}
+.sc-cell.focus{border:2px solid #e8a020}
+.sc-cell-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.sc-crit{font-size:16px;font-weight:600;color:var(--t1);line-height:1.3;max-width:85%}
+.sc-arrow{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;line-height:1}
+.sc-arrow.up{background:var(--g);color:var(--wh)}
+.sc-arrow.side{background:#888;color:var(--wh)}
+.sc-desc{font-size:13px;color:var(--t3);margin-bottom:12px;line-height:1.4}
+.sc-note{font-size:15px;color:var(--t2);background:var(--bg);padding:10px 12px;line-height:1.55}
+.sc-note.focus-note{background:#fffbf2;font-size:15px}
+.sc-focus-badge{font-size:11px;font-weight:600;padding:3px 8px;background:#fef3d6;color:#8a6010;border:1px solid #f0c040;display:inline-block;margin-bottom:8px}
+.sc-legend{display:flex;gap:24px;align-items:center;padding:14px 0 24px;flex-wrap:wrap}
+.sc-obs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:4px}
+.sc-obs{background:var(--bg);border:1px solid var(--bd);padding:20px;border-top:4px solid var(--g)}
+.sc-obs-h{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:8px}
+.sc-obs-t{font-size:14px;color:var(--t2);line-height:1.65}
+
+/* ── IMPLICATIONS TAB ── */
+.impl-list{display:flex;flex-direction:column;gap:2px}
+.impl-item{background:var(--wh);padding:32px 40px;border-left:5px solid var(--g);display:flex;gap:28px;align-items:flex-start}
+.impl-num{font-size:44px;font-weight:300;color:var(--g);line-height:1;flex-shrink:0;width:52px}
+.impl-content{flex:1}
+.impl-h{font-size:22px;font-weight:600;color:var(--t1);margin-bottom:12px;line-height:1.3}
+.impl-p{font-size:17px;color:var(--t2);line-height:1.75;margin-bottom:14px}
+.impl-link{background:var(--bg);border:1px solid var(--bd);padding:16px 20px;font-size:15px;color:var(--t2);line-height:1.6}
+.impl-link-lbl{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.impl-green-band{background:var(--g);padding:32px 40px;display:flex;gap:36px;align-items:flex-start;margin-top:2px}
+.igb-lbl{font-size:15px;font-weight:600;color:var(--wh);width:220px;flex-shrink:0;line-height:1.5;padding-right:36px;border-right:1px solid rgba(255,255,255,.3)}
+.igb-txt{flex:1;font-size:15px;color:rgba(255,255,255,.85);line-height:1.75}
+
+/* ── CHEVRON PROGRESS SECTION ── */
+.chev-intro{background:var(--bg);border:1px solid var(--bd);padding:32px 40px;margin-bottom:2px}
+.chev-intro-h{font-size:22px;font-weight:600;color:var(--t1);margin-bottom:12px}
+.chev-intro-p{font-size:16px;color:var(--t2);line-height:1.75}
+.chev-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);margin-bottom:28px}
+.chev-kpi{background:var(--wh);padding:22px}
+.chev-kpi-val{font-size:30px;font-weight:300;color:var(--t1);margin-bottom:6px}
+.chev-kpi-val.green{color:var(--g)}
+.chev-kpi-val.amber{color:#c07810}
+.chev-kpi-lbl{font-size:13px;color:var(--t3);line-height:1.4}
+
+@media(max-width:960px){
+ .mast,.nav,.body,.intro{padding-left:20px;padding-right:20px}
+ .stat-grid,.insight-grid,.fw-grid,.metric-row,.sc-grid,.cross-grid,.sc-obs-grid{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .bar-lbl{width:180px}
+ .sf-grid{grid-template-columns:1fr}
+ .chev-kpi-row{grid-template-columns:1fr 1fr}
+}
+
+/* ── MOCKUP STYLES ── */
+.fsp-shell{background:#0a1220;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #1e3050;margin-bottom:16px}
+.fsp-bar{background:#0d1a2e;border-bottom:1px solid #1e3050;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.fsp-bar-t{font-size:13px;font-weight:600;color:#7ab3e0;letter-spacing:.07em;text-transform:uppercase}
+.fsp-kpi-row{display:flex;border-bottom:1px solid #1e3050}
+.fsp-kpi{flex:1;padding:10px 12px;border-right:1px solid #1e3050;text-align:center}
+.fsp-kpi:last-child{border-right:none}
+.fsp-kpi-v{font-size:20px;font-weight:300;color:#00cc66}
+.fsp-kpi-l{font-size:12px;color:#6a90b0;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.fsp-main{display:grid;grid-template-columns:1fr 360px;height:380px}
+.fsp-map{background:#071018;border-right:1px solid #1e3050;position:relative;overflow:hidden}
+.fsp-rp{background:#0a1220;display:flex;flex-direction:column}
+.fsp-rp-hd{padding:10px 14px;border-bottom:1px solid #1e3050;font-size:11px;font-weight:600;color:#4a8fc0;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+.fsp-badge{background:#1a3a5a;color:#7ab3e0;font-size:10px;padding:2px 8px;border-radius:8px}
+.fsp-rlist{flex:1;overflow-y:auto;padding:8px;max-height:380px}
+.fsp-ri{background:#0d1a2e;border:1px solid #1e3050;border-radius:3px;margin-bottom:6px;cursor:pointer;transition:border-color .15s}
+.fsp-ri:hover{border-color:#2a5080}
+.fsp-ri.acc{border-color:#1a6a3a;background:#0a1e14}
+.fsp-ri.ovr{border-color:#5a3a1a;background:#1a120a}
+.fsp-ri-top{padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start}
+.fsp-ri-title{font-size:13px;font-weight:600;color:#c8d8e8}
+.fsp-ri-val{font-size:13px;color:#00cc66;font-weight:600;white-space:nowrap;margin-left:8px}
+.fsp-ri-sub{font-size:12px;color:#7a9aaa;margin-top:3px}
+.fsp-ri-det{padding:0 12px 10px;display:none;border-top:1px solid #1a2840;max-height:200px;overflow-y:auto}
+.fsp-ri-det.show{display:block;padding-top:10px}
+.fsp-reason{font-size:13px;color:#8ab0c8;line-height:1.6;margin-bottom:8px}
+.fsp-conf{display:flex;align-items:center;gap:8px;margin-top:6px}
+.fsp-conf-bar{flex:1;height:4px;background:#1a2840;border-radius:2px;overflow:hidden}
+.fsp-conf-fill{height:100%;background:#4a9fd4}
+.fsp-conf-lbl{font-size:11px;color:#3a5070;white-space:nowrap}
+.fsp-acts{display:flex;gap:8px;margin-top:10px}
+.fsp-btn{font-size:12px;padding:5px 14px;border-radius:2px;cursor:pointer;font-weight:600;border:none}
+.fsp-btn.acc{background:#1a5a30;color:#60cc80}
+.fsp-btn.ovr{background:#3a2010;color:#c07030}
+.fsp-pill{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:600;display:inline-block;margin-left:6px}
+.fsp-pill.pend{background:rgba(74,159,212,.15);color:#4a9fd4;border:1px solid rgba(74,159,212,.3)}
+.fsp-pill.acc{background:rgba(0,204,102,.15);color:#00cc66;border:1px solid rgba(0,204,102,.3)}
+.fsp-pill.ovr{background:rgba(180,90,30,.15);color:#c0702a;border:1px solid rgba(180,90,30,.3)}
+.fsp-foot{background:#0d1a2e;border-top:1px solid #1e3050;padding:7px 16px;font-size:11px;color:#2a4060;display:flex;justify-content:space-between}
+
+/* JD mockup */
+.jd-shell{background:#f0f2f0;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #c0d0b8;margin-bottom:16px}
+.jd-bar{background:#1a3a10;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.jd-bar-t{font-size:13px;font-weight:600;color:#80bb50;letter-spacing:.06em}
+.jd-kpis{display:flex;background:#fff;border-bottom:1px solid #c8d8c0}
+.jd-kpi{flex:1;padding:9px 12px;border-right:1px solid #d0e0c8;text-align:center}
+.jd-kpi:last-child{border-right:none}
+.jd-kpi-v{font-size:18px;font-weight:300;color:#2a6a10}
+.jd-kpi-l{font-size:10px;color:#6a8a60;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.jd-main{display:grid;grid-template-columns:1fr 300px;min-height:340px}
+.jd-field-area{background:#0a1808;border-right:1px solid #1a3010}
+.jd-fhd{background:#0d2010;padding:9px 14px;border-bottom:1px solid #1a3010;display:flex;justify-content:space-between;align-items:center}
+.jd-fhd-t{font-size:11px;font-weight:600;color:#3a7a28;text-transform:uppercase;letter-spacing:.06em}
+.jd-fhd-s{font-size:11px;color:#205818}
+.jd-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;padding:10px;position:relative}
+.jd-cell{height:24px;border-radius:2px;cursor:pointer;transition:background .3s;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:600;position:relative}
+.jd-cell.crop{background:#0d2e12;border:1px solid #1a4a1a;color:#3a7a38}
+.jd-cell.weed{background:#2a0d0a;border:1px solid #4a1810;color:#7a3028}
+.jd-cell.scanning{background:#162a12;border:1px solid #2a5a20;animation:jscan .5s ease-in-out infinite alternate}
+@keyframes jscan{0%{opacity:.4}100%{opacity:1}}
+.jd-cell.sprayed{background:#320d08;border:1px solid #7a2018}
+.jd-cell:hover::after{content:attr(data-tip);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:#0d2010;color:#80cc60;font-size:10px;padding:4px 8px;border-radius:2px;white-space:nowrap;z-index:10;pointer-events:none}
+.jd-scanbar{position:absolute;left:10px;right:10px;height:2px;background:rgba(60,180,40,.5);pointer-events:none}
+.jd-side{background:#fff;display:flex;flex-direction:column}
+.jd-ss{border-bottom:1px solid #e0ead8}
+.jd-sh{padding:9px 12px;font-size:11px;font-weight:600;color:#3a6a28;text-transform:uppercase;letter-spacing:.06em;background:#f4f9f0}
+.jd-feed{max-height:130px;overflow-y:auto;padding:2px 0}
+.jd-di{display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid #f0f8e8;font-size:11px}
+.jd-dd{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.jd-dd.crop{background:#3a9040}
+.jd-dd.weed{background:#cc3828}
+.jd-dt{color:#4a5840;flex:1}
+.jd-da{font-size:10px;font-weight:600}
+.jd-da.crop{color:#2a7828}
+.jd-da.weed{color:#cc3828}
+.jd-sav{padding:12px}
+.jd-sv{display:flex;justify-content:space-between;margin-bottom:6px}
+.jd-sl{font-size:13px;color:#4a5a40}
+.jd-svv{font-size:15px;font-weight:600;color:#2a6a18}
+.jd-sbar{height:5px;background:#e0e8d8;border-radius:2px;overflow:hidden;margin-bottom:4px}
+.jd-sfill{height:100%;background:#3a9028;transition:width .8s ease}
+.jd-model{padding:12px;flex:1}
+.jd-mrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.jd-ml{font-size:12px;color:#4a6038;width:70px;flex-shrink:0}
+.jd-mb{flex:1;height:6px;background:#e0e8d8;border-radius:3px;overflow:hidden}
+.jd-mf{height:100%;border-radius:3px}
+.jd-mf.corn{background:#4a9028}
+.jd-mf.soy{background:#2a7848}
+.jd-mf.wheat{background:#7a8818}
+.jd-mp{font-size:12px;color:#3a6028;min-width:32px;text-align:right}
+.jd-foot{background:#1a3a10;padding:7px 14px;font-size:11px;color:#2a5818;display:flex;justify-content:space-between}
+
+/* Foxconn mockup */
+.fx-shell{background:#080c16;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #182038;margin-bottom:16px}
+.fx-bar{background:#0c1224;border-bottom:1px solid #182038;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.fx-bar-t{font-size:13px;font-weight:600;color:#5080c8;letter-spacing:.07em}
+.fx-kpis{display:flex;background:#0c1224;border-bottom:1px solid #182038}
+.fx-kpi{flex:1;padding:9px 12px;border-right:1px solid #182038;text-align:center}
+.fx-kpi:last-child{border-right:none}
+.fx-kpi-v{font-size:18px;font-weight:300;color:#4080c0}
+.fx-kpi-l{font-size:10px;color:#304058;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.fx-main{display:grid;grid-template-columns:1fr 320px;min-height:360px}
+.fx-floor{background:#060a10;padding:12px;border-right:1px solid #182038}
+.fx-floor-hd{font-size:11px;color:#204050;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;font-weight:600}
+.fx-lines{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fx-line{background:#0c1428;border:1px solid #182038;border-radius:3px;padding:10px;cursor:pointer;transition:all .2s}
+.fx-line:hover{border-color:#2a3860}
+.fx-line.selected{border-color:#3a60a8;background:#0c1830}
+.fx-lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.fx-lname{font-size:12px;font-weight:600;color:#7898b8}
+.fx-sdot{width:8px;height:8px;border-radius:50%}
+.fx-sdot.ok{background:#00aa66}
+.fx-sdot.warn{background:#d07828;animation:fxb 1s ease-in-out infinite}
+.fx-sdot.issue{background:#c02828;animation:fxb .6s ease-in-out infinite}
+@keyframes fxb{0%,100%{opacity:1}50%{opacity:.2}}
+.fx-ltask{font-size:11px;color:#3a5070;margin-bottom:5px;line-height:1.3}
+.fx-agents{display:flex;gap:3px;flex-wrap:wrap}
+.fx-ab{font-size:9px;padding:2px 5px;border-radius:2px;border:1px solid transparent;font-weight:600}
+.fx-ab.s{background:rgba(0,160,90,.12);color:#00a060;border-color:rgba(0,160,90,.25)}
+.fx-ab.q{background:rgba(60,110,200,.12);color:#3a70c8;border-color:rgba(60,110,200,.25)}
+.fx-ab.e{background:rgba(190,130,30,.12);color:#be8228;border-color:rgba(190,130,30,.25)}
+.fx-ab.t{background:rgba(110,70,210,.12);color:#8050d8;border-color:rgba(110,70,210,.25)}
+.fx-lrate{display:flex;align-items:center;gap:4px;margin-top:5px}
+.fx-lrbar{flex:1;height:3px;background:#182038;border-radius:2px;overflow:hidden}
+.fx-lrfill{height:100%;background:#00aa66}
+.fx-lrtxt{font-size:9px;color:#2a4050;white-space:nowrap}
+.fx-right{background:#080c16;display:flex;flex-direction:column;overflow:hidden}
+.fx-rtabs{display:flex;border-bottom:1px solid #182038}
+.fx-rtab{flex:1;padding:10px;font-size:12px;color:#304060;text-align:center;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-left:none;border-right:none;border-top:none;font-weight:500}
+.fx-rtab.active{color:#6090d0;border-bottom-color:#4070c0}
+.fx-panel{display:none;flex:1;flex-direction:column;overflow:hidden}
+.fx-panel.active{display:flex}
+.fx-feed{flex:1;overflow-y:auto;padding:6px}
+.fx-di{display:flex;gap:6px;padding:5px 6px;border-bottom:1px solid #0c1420;font-size:11px;align-items:flex-start}
+.fx-dtype{font-size:9px;padding:2px 5px;border-radius:2px;white-space:nowrap;flex-shrink:0;margin-top:1px;font-weight:600}
+.fx-dtype.s{background:rgba(0,160,90,.15);color:#00a060}
+.fx-dtype.q{background:rgba(60,110,200,.15);color:#3a70c8}
+.fx-dtype.e{background:rgba(190,130,30,.15);color:#be8228}
+.fx-dtxt{color:#4a6080;flex:1;line-height:1.4}
+.fx-dauto{font-size:10px;color:#2a5040;white-space:nowrap}
+.fx-feed-foot{padding:6px 10px;border-top:1px solid #182038;font-size:11px;color:#2a4050;text-align:center}
+.fx-twin{flex:1;overflow-y:auto;padding:12px}
+.fx-twin-hd{font-size:13px;font-weight:600;color:#5080c0;margin-bottom:10px}
+.fx-tc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.fx-tcol{background:#0c1428;border:1px solid #182038;border-radius:2px;padding:10px}
+.fx-tcol-hd{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #182038}
+.fx-tcol-hd.virt{color:#8050d8}
+.fx-tcol-hd.act{color:#00aa66}
+.fx-trow{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #0a1020;font-size:11px}
+.fx-trow:last-child{border-bottom:none}
+.fx-tl{color:#304058}
+.fx-tv{font-weight:600}
+.fx-tv.ok{color:#00aa66}
+.fx-tv.diff{color:#d07828}
+.fx-insight{background:#0c1020;border:1px solid #18285a;border-radius:2px;padding:10px}
+.fx-insight-lbl{font-size:10px;font-weight:600;color:#4060a0;margin-bottom:4px}
+.fx-insight-txt{font-size:11px;color:#4a6080;line-height:1.5}
+.fx-foot{background:#0c1224;border-top:1px solid #182038;padding:7px 16px;font-size:11px;color:#2a4050;display:flex;justify-content:space-between}
+
+/* Penske mockup */
+.pk-shell{background:#fafaf8;font-family:var(--font);border-radius:4px;overflow:hidden;border:1px solid #dedad4;margin-bottom:16px}
+.pk-bar{background:#1a1a18;border-bottom:1px solid #333330;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.pk-bar-t{font-size:13px;font-weight:600;color:#e8a840;letter-spacing:.07em;text-transform:uppercase}
+.pk-kpis{display:flex;background:#fff;border-bottom:1px solid #e0ddd8}
+.pk-kpi{flex:1;padding:9px 12px;border-right:1px solid #e0ddd8;text-align:center}
+.pk-kpi:last-child{border-right:none}
+.pk-kpi-v{font-size:18px;font-weight:300;color:#c47a20}
+.pk-kpi-l{font-size:10px;color:#8a8278;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.pk-main{display:grid;grid-template-columns:1fr 300px;min-height:340px}
+.pk-fleet{background:#f2f0ec;padding:12px;border-right:1px solid #e0ddd8;overflow:hidden}
+.pk-fleet-hd{font-size:11px;color:#5a5650;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;font-weight:600}
+.pk-truck-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:12px}
+.pk-truck{width:100%;aspect-ratio:2;border-radius:2px;cursor:pointer;transition:all .3s;position:relative}
+.pk-truck.normal{background:#d8e4f0;border:1px solid #a8c0d8}
+.pk-truck.saving{background:#c8e8d0;border:1px solid #80b890}
+.pk-truck.alert{background:#f0d8b0;border:1px solid #c89040}
+.pk-truck.idle{background:#f0c890;border:1px solid #c87820;animation:pk-idle 2s ease-in-out infinite}
+@keyframes pk-idle{0%,100%{opacity:1}50%{opacity:.5}}
+.pk-truck:hover::after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:#1a1a18;color:#f0b840;font-size:10px;padding:4px 8px;border-radius:2px;white-space:nowrap;z-index:10;pointer-events:none}
+.pk-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pk-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:#5a5650}
+.pk-leg-dot{width:10px;height:10px;border-radius:2px}
+.pk-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pk-metric{background:#fff;border:1px solid #e0ddd8;border-radius:3px;padding:8px 10px;text-align:center;border-top:3px solid #c47a20}
+.pk-mv{font-size:18px;font-weight:300;color:#c47a20}
+.pk-ml{font-size:10px;color:#8a8278;margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.pk-side{background:#fafaf8;display:flex;flex-direction:column}
+.pk-sh{padding:9px 12px;font-size:11px;font-weight:600;color:#c47a20;text-transform:uppercase;letter-spacing:.06em;background:#1a1a18;border-bottom:1px solid #333330}
+.pk-rec-list{flex:1;overflow-y:auto;padding:8px}
+.pk-rec{background:#fff;border:1px solid #e0ddd8;border-radius:3px;padding:10px 12px;margin-bottom:6px;cursor:pointer;transition:border-color .15s}
+.pk-rec:hover{border-color:#c47a20}
+.pk-rec.acted{border-color:#80b890;background:#f0f9f4}
+.pk-rec-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pk-rec-title{font-size:12px;font-weight:600;color:#1a1a18;line-height:1.3}
+.pk-rec-save{font-size:12px;color:#c47a20;font-weight:600;white-space:nowrap;margin-left:8px}
+.pk-rec-sub{font-size:11px;color:#8a8278;margin-top:3px}
+.pk-rec-det{display:none;padding-top:8px;border-top:1px solid #e8e4de;margin-top:8px}
+.pk-rec-det.show{display:block}
+.pk-rec-reason{font-size:11px;color:#5a5650;line-height:1.5;margin-bottom:8px}
+.pk-excel{background:#f2f8f2;border:1px solid #c0d8c0;border-radius:2px;padding:8px;margin-bottom:8px}
+.pk-excel-lbl{font-size:10px;color:#3a6a38;margin-bottom:4px;font-weight:600}
+.pk-excel-row{display:flex;gap:8px;font-size:10px;color:#4a7050;margin-bottom:2px}
+.pk-excel-cell{background:#e8f4ea;padding:2px 6px;border-radius:1px;min-width:60px}
+.pk-act-btn{font-size:12px;padding:5px 14px;background:#2a6a38;color:#fff;border:none;border-radius:2px;cursor:pointer;font-weight:600}
+.pk-act-btn:hover{background:#1e5228}
+.pk-foot{background:#f0ede8;border-top:1px solid #dedad4;padding:7px 16px;font-size:11px;color:#8a8278;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+
+
+<!-- ══════════════════════════════════════════════
+ TAB 1 — THE AI VALUE GAP
+══════════════════════════════════════════════ -->
+<div class="panel active" id="t1">
+ <div class="intro">
+ <div class="intro-tag">Context</div>
+ <h1 class="intro-h">Enterprise AI investment is accelerating sharply — but most companies, in industrial sectors, have yet to demonstrate scaled, measurable returns.</h1>
+ <p class="intro-p">BCG research across 2,360+ executives and 1,250+ companies reveals a widening gap between intent and outcomes — and a clear pattern among the companies that have broken through.</p>
+ </div>
+ <div class="body">
+
+ <div class="sec-div"><span class="sec-lbl">1. Companies are ramping investment</span><span class="sec-rule"></span></div>
+ <div class="stat-grid">
+ <div class="stat-cell">
+ <div class="stat-num">2<span class="u">×</span></div>
+ <div class="stat-lbl">Planned increase in corporate AI spending in 2026</div>
+ <div class="stat-desc">Companies plan to spend ~1.7% of revenues on AI in 2026, up from 0.8% in 2025. 94% plan to continue investing even if initiatives fail to show immediate returns.</div>
+ </div>
+ <div class="stat-cell">
+ <div class="stat-num">30<span class="u">%+</span></div>
+ <div class="stat-lbl">of CEO AI budgets now directed to agentic AI</div>
+ <div class="stat-desc">Commitment is shifting from foundational GenAI toward agentic systems — AI that takes action autonomously across operations rather than assisting individual tasks.</div>
+ </div>
+ <div class="stat-cell">
+ <div class="stat-num">3.6<span class="u">×</span></div>
+ <div class="stat-lbl">Higher three-year TSR for companies that have scaled AI</div>
+ <div class="stat-desc">AI leaders show 1.7× higher revenue growth and 1.6× higher EBIT margins than peers. They scale AI across three times more functional areas and reach full production twice as fast. They are scaling five times more broadly and twice as fast. The gap is widening.</div>
+ </div>
+ </div>
+
+ <div class="sec-div"><span class="sec-lbl">2. Three modes of AI value creation — and why mode matters</span><span class="sec-rule"></span></div>
+ <p class="body-p">BCG research identifies three distinct ways companies create value from AI. Leaders allocate more than 80% of AI investment to Reshape and Invent. Most companies do the opposite — concentrating on Deploy-level pilots that generate incremental rather than transformative returns. The distinction matters: a drilling engineer who uses an AI tool to check their calculations is Deploy. A drilling workflow rebuilt so AI generates the integrated well plan and the engineer reviews and approves it is Reshape — the work itself is fundamentally different.</p>
+
+ <div style="border:1px solid var(--bd);margin-bottom:32px">
+ <div class="fw-header">
+ <span class="fw-header-title">Deploy · Reshape · Invent</span>
+ <span class="fw-header-stat">Leaders: 80%+ of AI investment in Reshape and Invent</span>
+ </div>
+ <div class="fw-grid" style="border:none;margin:0">
+ <div class="fw-cell other">
+ <div class="fw-mode">Deploy</div>
+ <div class="fw-gain grey">10–20% productivity improvement</div>
+ <div class="fw-desc">Integrate AI into existing workflows to improve individual productivity. Value is real but incremental — AI runs alongside existing processes without fundamentally changing them.</div>
+ <div class="fw-eg-lbl">Industrial example</div>
+ <div class="fw-eg"><strong>GM used Autodesk Fusion's AI generative design feature</strong> — already embedded in their existing CAD software — to redesign a seat bracket. Engineers defined the load and material constraints; the AI generated and evaluated thousands of structural options. Result: 8 components replaced by one part that is 40% lighter and 20% stronger. The engineering workflow was unchanged; the AI accelerated one step within it.</div>
+ </div>
+ <div class="fw-cell reshape">
+ <div class="fw-mode">Reshape</div>
+ <div class="fw-gain">30–50% efficiency improvement</div>
+ <div class="fw-desc">Fundamentally redesign core workflows end-to-end, with AI at the centre of how decisions are made — not layered on top. The workflow looks materially different; the AI is not optional.</div>
+ <div class="fw-eg-lbl">Industrial example</div>
+ <div class="fw-eg green"><strong>Rio Tinto replaced the entire scheduling workflow</strong> that coordinates 1 million tons of iron ore per day across mines, rail, and ports. The 30-year-old Oracle system and its associated processes were rebuilt around an AI optimization engine. Schedulers no longer work in legacy tools and consult AI separately — they work inside an AI-native platform that generates every recommendation in real time. Result: at least $1B in operational value — measured as the net present value of incremental cash flows from throughput gains and margin improvement — with a 3-month payback on the initial investment.</div>
+ </div>
+ <div class="fw-cell other">
+ <div class="fw-mode">Invent</div>
+ <div class="fw-gain grey">New business models and revenue streams</div>
+ <div class="fw-desc">Use AI to create entirely new products, services, or business models that did not previously exist. This stage typically follows — and is funded by — gains generated through Reshape.</div>
+ <div class="fw-eg-lbl">Industrial example</div>
+ <div class="fw-eg"><strong>John Deere created a new recurring revenue stream that did not exist before AI.</strong> By connecting 1M+ machines to the Operations Center platform, Deere now sells data and software subscriptions to farmers — separate from equipment sales. Each additional acre improves model performance across the entire fleet, making the platform more valuable with scale. This is a business model Deere did not have ten years ago.</div>
+ </div>
+ </div>
+ </div>
+
+ <div class="sec-div"><span class="sec-lbl">3. Most companies have not unlocked scaled value</span><span class="sec-rule"></span></div>
+ <div class="chart-box">
+ <div class="chart-title">Most companies are still early in their AI journey despite significant spend</div>
+ <div class="chart-sub">BCG Build for the Future 2025 — 1,250+ CxOs across 68 countries</div>
+ <div class="bar-rows">
+ <div class="bar-row"><div class="bar-lbl">Scaling with measurable returns</div><div class="bar-track"><div class="bar-fill bf-g" style="width:5%">5%</div></div></div>
+ <div class="bar-row"><div class="bar-lbl">Actively scaling, beginning to see value</div><div class="bar-track"><div class="bar-fill bf-m" style="width:35%">35%</div></div></div>
+ <div class="bar-row"><div class="bar-lbl">Early stage — limited measurable value to date</div><div class="bar-track"><div class="bar-fill bf-d" style="width:60%">60%</div></div></div>
+ </div>
+ </div>
+
+ <div class="sec-div"><span class="sec-lbl">4. The challenge is compounded in industrial enterprises</span><span class="sec-rule"></span></div>
+ <div class="insight-grid">
+ <div class="insight-cell">
+ <div class="insight-num">&lt;10%</div>
+ <div class="insight-h">of manufacturing companies are using AI at scale today</div>
+ <div class="insight-b">Even the most common industrial AI applications — quality control, predictive maintenance — have reached full deployment in 25% or fewer of companies surveyed. Research shows 88% of industrial executives cite lack of AI infrastructure — clean data pipelines, MLOps tooling, and cloud deployment — as a major barrier, and 92% cite people and organizational gaps.</div>
+ </div>
+ <div class="insight-cell">
+ <div class="insight-num">25%</div>
+ <div class="insight-h">of industrial AI use cases reach full production — even among companies that have started</div>
+ <div class="insight-b">Three in four industrial AI initiatives stall before reaching full production scale. Industrial companies face structural barriers that services companies do not: deeply embedded SOPs and safety protocols make workflow redesign slower; field-based workforces have lower digital literacy and higher change resistance; and thin margins in many industrial sectors reduce tolerance for failed experiments. The primary barriers are organizational, not technical.</div>
+ </div>
+ <div class="insight-cell">
+ <div class="insight-num">&lt;15%</div>
+ <div class="insight-h">of industrial workforces planned for AI upskilling — the lowest of any sector</div>
+ <div class="insight-b">Chemical, machinery, and industrial goods firms plan to train fewer than 15% of employees on AI vs. 55% for software companies. Industrial AI must work at the field and asset level — where digital literacy and change resistance are typically highest and where failure has direct safety and production consequences.</div>
+ </div>
+ </div>
+
+ <div class="footnote">Sources: BCG AI Radar 2026 (n=2,360 executives, 16 markets); BCG Build for the Future 2025 (n=1,250 CxOs, 68 countries); BCG-WEF AI-Powered Industrial Operations; BCG "Closing the AI Impact Gap" 2025; Autodesk / General Motors generative design documentation; BCG "$200B Agentic AI Opportunity" 2026.</div>
+ </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+ TAB 2 — INDUSTRIAL LEADERS
+══════════════════════════════════════════════ -->
+<div class="panel" id="t2">
+ <div class="intro">
+ <div class="intro-tag">Industrial leaders</div>
+ <h2 class="intro-h">There are industrial companies scaling AI. Here are four that have done it well — what they built, how they did it, and what made the difference.</h2>
+ <p class="intro-p">Select a company to explore the value delivered, how AI did it, and what enabled them to scale.</p>
+ </div>
+ <div class="body">
+ <div class="gallery">
+ <div class="gc active" id="gc-rt" onclick="selCase('rt')">
+ <div class="gc-ind">Mining</div>
+ <div class="gc-name">Rio Tinto</div>
+ <div class="gc-tag">AI scheduling platform across the world's largest iron ore supply chain</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">$1B+</span><span class="gc-l">Enterprise value delivered</span></div>
+ <div class="gc-m"><span class="gc-v">3 months</span><span class="gc-l">Payback period</span></div>
+ </div>
+ </div>
+ <div class="gc" id="gc-jd" onclick="selCase('jd')">
+ <div class="gc-ind">Industrial equipment</div>
+ <div class="gc-name">John Deere</div>
+ <div class="gc-tag">Computer vision embedded in a 1M+ machine connected fleet</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">59%</span><span class="gc-l">Herbicide reduction</span></div>
+ <div class="gc-m"><span class="gc-v">5M acres</span><span class="gc-l">2025 season</span></div>
+ </div>
+ </div>
+ <div class="gc" id="gc-fx" onclick="selCase('fx')">
+ <div class="gc-ind">Advanced manufacturing</div>
+ <div class="gc-name">Foxconn</div>
+ <div class="gc-tag">AI agent ecosystem automating high-precision electronics assembly</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">80%</span><span class="gc-l">Decisions automated</span></div>
+ <div class="gc-m"><span class="gc-v">15%</span><span class="gc-l">Cost reduction</span></div>
+ </div>
+ </div>
+ <div class="gc" id="gc-pk" onclick="selCase('pk')">
+ <div class="gc-ind">Fleet logistics</div>
+ <div class="gc-name">Penske</div>
+ <div class="gc-tag">Fleet data platform turning 57B data points into recurring profit</div>
+ <div class="gc-metrics">
+ <div class="gc-m"><span class="gc-v">$80M</span><span class="gc-l">Annual recurring profit</span></div>
+ <div class="gc-m"><span class="gc-v">1 year</span><span class="gc-l">Pilot to production</span></div>
+ </div>
+ </div>
+
+ </div>
+
+ <!-- ── RIO TINTO ── -->
+ <div class="cd open" id="cd-rt">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">Rio Tinto</div><div class="cd-sub">Iron ore mining — Pilbara, Western Australia</div></div><span class="cd-pill">Reshape</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('rt',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('rt',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('rt',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-rt"></div>
+ </div>
+
+ <!-- ── JOHN DEERE ── -->
+ <div class="cd" id="cd-jd">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">John Deere</div><div class="cd-sub">Agricultural and industrial equipment — global</div></div><span class="cd-pill">Reshape → Invent</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('jd',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('jd',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('jd',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-jd"></div>
+ </div>
+
+ <!-- ── FOXCONN ── -->
+ <div class="cd" id="cd-fx">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">Foxconn</div><div class="cd-sub">Electronics contract manufacturing — global</div></div><span class="cd-pill">Reshape → Invent</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('fx',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('fx',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('fx',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-fx"></div>
+ </div>
+
+ <!-- ── PENSKE ── -->
+ <div class="cd" id="cd-pk">
+ <div class="cd-head">
+ <div class="cd-top"><div><div class="cd-name">Penske</div><div class="cd-sub">Fleet management and truck leasing — North America</div></div><span class="cd-pill">Reshape → Invent</span></div>
+ <div class="arc-tabs">
+ <button class="arc-tab active" onclick="showArc('pk',0,this)">Value unlocked</button>
+ <button class="arc-tab" onclick="showArc('pk',1,this)">How AI did it</button>
+ <button class="arc-tab" onclick="showArc('pk',2,this)">Key success factors</button>
+ </div>
+ </div>
+ <div class="arc-body" id="ab-pk"></div>
+ </div>
+
+
+ <!-- ── CROSS-CASE SYNTHESIS ── -->
+ <div class="cross-box">
+ <div class="cross-h">What enabled these four companies to scale</div>
+ <div class="cross-grid">
+ <div class="cross-card">
+ <div class="cross-num">1</div>
+ <div class="cross-sf">Start from a specific operational problem with a quantified value target</div>
+ <div class="cross-t">Every case began with a defined problem — not an AI capability looking for a problem. Rio Tinto: scheduling complexity constraining throughput. Penske: 10 years of fleet data sitting unused. Deere: herbicide waste from broadcast application. The financial target was set before the build began.</div>
+ </div>
+ <div class="cross-card">
+ <div class="cross-num">2</div>
+ <div class="cross-sf">Embed AI inside the workflow — not alongside it</div>
+ <div class="cross-t">In every case, AI replaced how the work was done, not added a step. Rio Tinto schedulers work through the platform; they do not consult it. John Deere See and Spray is the machine operation. Foxconn agents make 80% of production decisions directly. </div>
+ </div>
+ <div class="cross-card">
+ <div class="cross-num">3</div>
+ <div class="cross-sf">Build data foundations before — or simultaneously with — the AI</div>
+ <div class="cross-t">Penske spent years cleaning 10 years of fleet data before Catalyst AI could be deployed. Rio Tinto spent 15 years building the Operations Center infrastructure. In every case, data readiness was treated as a prerequisite, not a parallel track.</div>
+ </div>
+ <div class="cross-card">
+ <div class="cross-num">4</div>
+ <div class="cross-sf">Design the AI with the people who will use it</div>
+ <div class="cross-t">Rio Tinto schedulers co-designed the platform — their feedback shaped the UI and the 90% onboarding reduction followed. John Deere embedded agronomists in the ML pipeline, not just reviewing outputs. Penske built parallel Excel models alongside the AI to explain recommendations to drivers and fleet managers, building trust before scaling.</div>
+ </div>
+ <div class="cross-card">
+ <div class="cross-num">5</div>
+ <div class="cross-sf">Treat adoption as a multi-year program, not a launch event</div>
+ <div class="cross-t">In each case, go-live was not the end of the program — it was the beginning of the adoption work. Rio Tinto tracked adoption rigorously through each of three sequential use case deployments. Penske used three-month free pilots to demonstrate measurable ROI before converting to paid. Deere retrained its entire dealer network as part of the See & Spray launch.</div>
+ </div>
+ <div class="cross-card">
+ <div class="cross-num">6</div>
+ <div class="cross-sf">Build internal capability to own the platform — reduce external dependency</div>
+ <div class="cross-t">Rio Tinto made internal capability build an explicit program objective from day one, not a post-go-live concern. Foxconn built FoxBrain — a proprietary LLM on 50 years of manufacturing data — to encode institutional knowledge before engineers retired. Penske built a dedicated software sales team alongside the product.</div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+ TAB 3 — IMPLICATIONS FOR CHEVRON
+══════════════════════════════════════════════ -->
+<div class="panel" id="t3">
+    <div class="intro">
+    <div class="intro-tag">Implications for Chevron</div>
+    <h2 class="intro-h">While the gap between ambition and value on AI is hard to close, Chevron has made measurable progress.</h2>
+    <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--g);flex-shrink:0;margin-top:8px"></div>
+        <p style="font-size:17px;color:rgba(255,255,255,.75);line-height:1.7;margin:0">Chevron now has a clear, centrally articulated plan, a clear value target, and the infrastructure and governance to run AI like a standalone business.</p>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--g);flex-shrink:0;margin-top:8px"></div>
+        <p style="font-size:17px;color:rgba(255,255,255,.75);line-height:1.7;margin:0">Now need to ensure right resourcing, progress with adoption and change management in mind, and continuous focus.</p>
+      </div>
+    </div>
+  </div>
+  <div class="body">
+
+    <div class="sec-div"><span class="sec-lbl" style="font-size:16px;text-decoration:underline;text-underline-offset:3px">What the case studies show about scaling AI</span><span class="sec-rule"></span></div>
+
+    <p class="body-p" style="margin-bottom:24px">The four companies in Tab 2 succeeded because they executed consistently against a common set of practices:</p>
+
+    <div style="display:flex;flex-direction:column;gap:1px;border:1px solid var(--bd);margin-bottom:40px">
+      <div style="display:grid;grid-template-columns:40px 1fr;background:var(--wh);padding:14px 20px;border-bottom:1px solid var(--bd);align-items:center;gap:16px">
+        <div style="font-size:22px;font-weight:300;color:var(--g)">1</div>
+        <div style="font-size:16px;font-weight:600;color:var(--t1)">Start from a specific operational problem with a quantified value target — not an AI capability looking for a use</div>
+      </div>
+      <div style="display:grid;grid-template-columns:40px 1fr;background:var(--bg);padding:14px 20px;border-bottom:1px solid var(--bd);align-items:center;gap:16px">
+        <div style="font-size:22px;font-weight:300;color:var(--g)">2</div>
+        <div style="font-size:16px;font-weight:600;color:var(--t1)">Replace the workflow — do not add a tool alongside it</div>
+      </div>
+      <div style="display:grid;grid-template-columns:40px 1fr;background:var(--wh);padding:14px 20px;border-bottom:1px solid var(--bd);align-items:center;gap:16px">
+        <div style="font-size:22px;font-weight:300;color:var(--g)">3</div>
+        <div style="font-size:16px;font-weight:600;color:var(--t1)">Build data foundations first — data readiness is a prerequisite, not a parallel track</div>
+      </div>
+      <div style="display:grid;grid-template-columns:40px 1fr;background:var(--bg);padding:14px 20px;border-bottom:1px solid var(--bd);align-items:center;gap:16px">
+        <div style="font-size:22px;font-weight:300;color:var(--g)">4</div>
+        <div style="font-size:16px;font-weight:600;color:var(--t1)">Design the AI with the people who will use it — trust is engineered in, not communicated after launch</div>
+      </div>
+      <div style="display:grid;grid-template-columns:40px 1fr;background:var(--wh);padding:14px 20px;border-bottom:1px solid var(--bd);align-items:center;gap:16px">
+        <div style="font-size:22px;font-weight:300;color:var(--g)">5</div>
+        <div style="font-size:16px;font-weight:600;color:var(--t1)">Treat adoption as a multi-year program — go-live is the beginning of the adoption work, not the end</div>
+      </div>
+      <div style="display:grid;grid-template-columns:40px 1fr;background:var(--bg);padding:14px 20px;align-items:center;gap:16px">
+        <div style="font-size:22px;font-weight:300;color:var(--g)">6</div>
+        <div style="font-size:16px;font-weight:600;color:var(--t1)">Build internal capability to own the platform permanently — reduce external dependency, not extend it</div>
+      </div>
+    </div>
+
+    <div class="sec-div"><span class="sec-lbl" style="font-size:16px;text-decoration:underline;text-underline-offset:3px">Where Chevron has made progress — against the 9 factors BCG identified in September 2025</span><span class="sec-rule"></span></div>
+
+    <p class="body-p" style="margin-bottom:24px">Many of these lessons from industrial leaders in AI were captured in the nine factors for success we shared with you in September 2025. Chevron has made meaningful progress on most.</p>
+
+    <div style="border:1px solid var(--bd);margin-bottom:40px;overflow:hidden">
+        <div style="background:var(--bk);padding:10px 24px">
+          <span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g)">Business alignment</span>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:var(--wh);padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Anchor on outcomes, not experiments</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:90.0%;background:#009a44;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:90.0%;width:18px;height:18px;background:#009a44;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:var(--wh);padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Pull from the business, not push from IT/Digital</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:60.0%;background:#c07820;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:60.0%;width:18px;height:18px;background:#c07820;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:var(--wh);padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Start with workflows, not use-cases</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:70.0%;background:#009a44;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:70.0%;width:18px;height:18px;background:#009a44;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--bk);padding:10px 24px">
+          <span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g)">Technology foundations</span>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:var(--wh);padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Build data excellence and scalable infrastructure</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:40.0%;background:#c07820;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:40.0%;width:18px;height:18px;background:#c07820;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:#fff8f8;padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#cc3030;margin-bottom:6px">Priority gap</div><div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Make product management a core capability</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:20.0%;background:#cc3030;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:20.0%;width:18px;height:18px;background:#cc3030;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:#fff8f8;padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#cc3030;margin-bottom:6px">Priority gap</div><div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Adopt outcome-based partner models</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:20.0%;background:#cc3030;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:20.0%;width:18px;height:18px;background:#cc3030;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--bk);padding:10px 24px">
+          <span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g)">Organization and culture</span>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:var(--wh);padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Secure senior-level sponsorship</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:50.0%;background:#c07820;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:50.0%;width:18px;height:18px;background:#c07820;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:var(--wh);padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Design AI with the people who will use it</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:50.0%;background:#c07820;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:50.0%;width:18px;height:18px;background:#c07820;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--bd);border-bottom:1px solid var(--bd)">
+          <div style="background:var(--wh);padding:16px 20px;border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:15px;font-weight:600;color:var(--t1);line-height:1.35">Optimize the operating model for AI</div>
+          </div>
+          <div style="background:var(--wh);padding:16px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:12px;color:var(--t3);font-weight:500">2025 baseline</span>
+              <span style="font-size:12px;color:var(--t3);font-weight:500">Ideal state for value capture</span>
+            </div>
+            <div style="position:relative;height:8px;background:#e8e8e6;border-radius:4px">
+              <div style="position:absolute;left:0;top:0;height:100%;width:80.0%;background:#009a44;border-radius:4px;transition:width .3s"></div>
+              <div style="position:absolute;top:50%;transform:translate(-50%,-50%);left:80.0%;width:18px;height:18px;background:#009a44;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <div class="sec-div"><span class="sec-lbl" style="font-size:16px;text-decoration:underline;text-underline-offset:3px">Three things to push on now</span><span class="sec-rule"></span></div>
+
+    <div class="impl-list">
+
+      <div class="impl-item">
+        <div class="impl-num">1</div>
+        <div class="impl-content">
+          <div class="impl-h" style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:6px">Dedicated resourcing per initiative</div>
+          <div style="font-size:16px;color:var(--g);font-weight:500;margin-bottom:14px">The portfolio is focused. The question now is whether each initiative has the team and accountability to match.</div>
+          <div class="impl-p">Across all four case studies, the difference between programs that scaled and those that stalled was not the quality of the AI. It was whether each initiative had its own dedicated team, its own leadership accountability, and its own milestones, insulated from competing priorities. Rio Tinto staffed FSP as a standalone product team separate from IT operations. Penske built a distinct software business line with dedicated data engineering and customer success. John Deere maintained Blue River Technology as a semi-autonomous unit with a software culture inside a hardware company.</div>
+          <div class="impl-p">Chevron has now done the hard strategic work of narrowing from hundreds of AI ideas to a focused portfolio of moonshots and priority workflows. The question that follows is whether each prioritized initiative is resourced to match its ambition: dedicated product ownership, dedicated technical capacity, and clear accountability for value realization.</div>
+        </div>
+      </div>
+
+      <div class="impl-item">
+        <div class="impl-num">2</div>
+        <div class="impl-content">
+          <div class="impl-h" style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:6px">Adoption designed into the build</div>
+          <div style="font-size:16px;color:var(--g);font-weight:500;margin-bottom:14px">Chevron's operational complexity makes this the largest change management challenge of any company in the case studies.</div>
+          <div class="impl-p">In every case, the AI worked technically before it was adopted at scale. The bottleneck was human, not algorithmic. It was resolved through specific design decisions made during the build, not communication campaigns afterward. Rio Tinto ran structured sessions where schedulers tried to beat the algorithm head-to-head before being asked to rely on it. Penske built parallel Excel models showing fleet managers the exact calculation behind every recommendation. John Deere made every field decision visible and auditable through the Operations Center.</div>
+          <div class="impl-p">A drilling advisor that goes unused on a rig floor, a scheduling tool that operators work around, a subsurface model that geoscientists trust but do not act on — these generate no value regardless of technical quality. The scale and complexity of change required to embed AI across these operations is substantially larger than in any of the four case studies. For the Exploration moonshot, this means geoscientists co-defining AI evaluation criteria alongside the technical team — not reviewing model outputs after the build. For Commercial Optimization, it means traders helping define what good AI recommendations look like before the model is trained, with a clear protocol for when recommendations are overridden and why. For each initiative, adoption design should be treated as a primary workstream alongside the technical build, not addressed after go-live.</div>
+        </div>
+      </div>
+
+      <div class="impl-item">
+        <div class="impl-num">3</div>
+        <div class="impl-content">
+          <div class="impl-h" style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:6px">Portfolio discipline to stop shadow AI work</div>
+          <div style="font-size:16px;color:var(--g);font-weight:500;margin-bottom:14px">Now that the governance infrastructure is in place, the question is whether it is used to eliminate scattered AI effort and concentrate resources where they deliver.</div>
+          <div class="impl-p">Every company in the four case studies ran AI with capital-program discipline: financial milestones set before building, resourcing decisions tied to delivery performance, and active decisions to stop work on initiatives not delivering. Rio Tinto narrowed 30 potential use cases to 3 before writing a line of code, sequenced over three years with stage gates. Penske used three-month pilots as explicit go/no-go gates before committing to scale. Foxconn built its agent coordination layer before deploying individual agents — investment sequenced to match proven value at each step.</div>
+          <div class="impl-p">Chevron has narrowed a field of hundreds of AI ideas to a focused set of moonshots and priority workflows. The governance infrastructure is in place. What the case studies show is that this is where the real work begins: treating each portfolio review as a capital allocation decision, eliminating shadow AI work across the enterprise, and concentrating delivery resources on the initiatives making progress. The companies that scaled AI did not do so by running more initiatives. They did so by running fewer, better-resourced ones with clear accountability for results at every stage.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showTab(id,btn){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
+}
+
+function selCase(id){
+ ['rt','jd','fx','pk'].forEach(c=>{
+ document.getElementById('gc-'+c).classList.toggle('active',c===id);
+ document.getElementById('cd-'+c).classList.toggle('open',c===id);
+ });
+}
+
+function showArc(caseId,idx,btn){
+ btn.closest('.arc-tabs').querySelectorAll('.arc-tab').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('ab-'+caseId).innerHTML=getArc(caseId,idx);
+}
+
+function ms(yr,t){return`<div class="ms-item"><div class="ms-conn"><div class="ms-dot"></div><div class="ms-ln"></div></div><div class="ms-content"><div class="ms-yr">${yr}</div><div class="ms-t">${t}</div></div></div>`;}
+function ob(h,t,p){return`<div class="ob${p?' people':''}"><div class="ob-h">${h}</div><div class="ob-t">${t}</div></div>`;}
+function mc(l,v,c){return`<div class="mc"><div class="mc-lbl">${l}</div><div class="mc-val">${v}</div><div class="mc-ctx">${c}</div></div>`;}
+
+var arcs={
+rt:{
+0:()=>`<div class="metric-row">${mc('Operational value delivered','$1B+','Net present value of incremental cash flows from throughput gains and margin improvement. Investment payback: 3 months. Full deployment: 9 months from program start.')}${mc('Scale of deployment','50 direct / 100 indirect users','Across 18 mines, 2,000km of rail, and four port terminals. The first module delivered ~$100M in annual operational value within 12 months — recovering the full multi-year development investment.')}${mc('Scheduler proficiency time','-90%','New schedulers reach full operational proficiency in a fraction of the time previously required. The platform encodes institutional knowledge that once took years of on-the-job experience to accumulate.')}</div><p class="body-p">Rio Tinto produces and exports 1 million tons of iron ore per day from the Pilbara — one of the most complex integrated supply chains in the world. Over two decades the operation nearly tripled in size. The scheduling tools did not keep pace: by 2021 schedulers were working with 30-year-old systems that could not model simultaneous mine, rail, and port decisions at this scale.</p><p class="body-p">The Future Scheduling Platform (FSP) replaced those legacy systems with an AI-driven platform that gives 50 schedulers real-time recommendations for every major operational decision. Beyond the financial return, the platform reduced scheduler onboarding time by 90%.</p>`,
+1:()=>`<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:16px">The scheduler interface below shows the Future Scheduling Platform (FSP) as a Rio Tinto scheduler sees it. The map on the left tracks trains moving in real time across the Pilbara network — from mine sites through the car dumpers, along 2,000km of rail, to the port terminals at Cape Lambert and Dampier. On the right, the AI surfaces three live recommendations, each with a confidence score and the specific operational reasoning behind it. Click any recommendation to review the detail, then accept or override. The scheduler makes the final call; the AI processes the combinatorial complexity — simultaneous mine, rail, and port variables — that no human team could optimize manually at this scale.</p>`+buildRTViz(),
+2:()=>`
+<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:24px">Three factors — above all others — explain why Rio Tinto succeeded where most scheduling technology programs fail.</p>
+<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:24px">
+ <div style="background:var(--wh);border-left:5px solid var(--g);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">1. Schedulers co-designed the platform from day one (the IKEA Effect)</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">The 50 schedulers who would use FSP were embedded in the design process from the beginning — not consulted at the end. Their feedback shaped the user interface, the recommendation formats, and the decision flows. Crucially, the team ran structured sessions where high-performing schedulers tried to beat the algorithm head-to-head. Once schedulers experienced firsthand that the AI found better solutions than they could, skepticism turned to advocacy. Designing the platform with schedulers built a level of trust that no communication campaign could have achieved.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">2. Multi-year adoption was tracked as rigorously as technical delivery</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Rio Tinto treated adoption as a core program objective — not a post-launch communication exercise. Middle managers were the hardest group to win: initially protective of their teams, they escalated concerns upward until given genuine ownership of specific outcomes. One skeptical manager was turned into a champion by being given the opportunity to lead the program\'s results presentation to the broader organization. Usage was tracked at the individual user level. The 90% reduction in proficiency time was a direct outcome of this rigor, not an accident.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">3. Internal capability build was a stated program objective — not an afterthought</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">From the outset, Rio Tinto defined FSP program success to include building an internal team capable of owning, maintaining, and improving the Future Scheduling Platform permanently. BCG ran the recruitment process to ensure the right technical and domain talent was hired. A 10-person internal team was trained alongside the technical build. Capability transfer was treated as a completion criterion — not a follow-on activity. This is why the platform has continued to deliver in value after the initial deployment.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">4. Ruthless focus: 30 use cases narrowed to 3 before a line of code was written</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Rio Tinto identified 30 potential use cases in their digital strategy process and narrowed to 3 before building. Those 3 were sequenced — not built in parallel — so that adoption from each module was embedded before the next was added. This focus is what enabled a 9-month deployment cycle and a 3-month payback. Broader portfolios built in parallel would have taken longer, delivered less, and been harder to adopt.</div>
+ </div>
+</div>
+<div style="background:var(--bg);border:1px solid var(--bd);padding:18px 22px">
+ <div style="font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Organizational setup</div>
+ <div style="font-size:15px;color:var(--t2);line-height:1.7">Centralized ML team across all business lines with embedded digital teams in each business unit. FSP staffed as a dedicated product team — not an IT project. Internal team took progressive ownership across each of the three use case deployments; full capability transfer was the completion criterion.</div>
+</div>`,
+},
+jd:{
+0:()=>`<div class="metric-row">${mc('Herbicide reduction per acre','59% average','59% average per-acre reduction across 5 million acres in the 2025 growing season. Field studies document savings of ~$15 per acre in direct chemical costs — reductions of up to 90% on individual fields.')}${mc('Yield improvement','2–5 bu/acre','Field studies show See & Spray farms yielding 2 bushels more per acre on average, with some fields achieving 4.8 bushels per acre more — in addition to the herbicide cost reduction.')}${mc('Farmer payback period','~1.5 years','Equipment pays for itself within one to two growing seasons. 500M engaged acres on the Operations Center. Each acre improves models for all other acres — compounding network effect.')}</div><p class="body-p">For farmers the value case is direct: lower input costs, better yields, and a payback period of one to two growing seasons. Field studies document herbicide reductions of up to 90% across hundreds of acres. For Deere, each adopting farm adds training data to a shared model, improving performance across all farms and driving further adoption. 500 million engaged acres is the result of that compounding process over a decade of deliberate investment.</p>`,
+1:()=>`<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:16px">Each sprayer boom is fitted with cameras that capture continuous imagery as the machine moves at operating speed. A convolutional neural network — trained on millions of labeled plant images — classifies each pixel as crop or weed in real time, on the machine, without cloud connectivity. When weed pixels are detected, the corresponding nozzle fires with quarter-inch precision; when crop pixels are detected, nothing happens. The machine makes 5,000+ individual spray decisions per minute. Every field pass uploads to the Operations Center cloud, contributing to model retraining across the entire fleet.</p>`+buildJDViz(),
+2:()=>`
+<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:24px">Four factors explain how John Deere moved from acquisition to 5 million acres in a decade — and why the compounding continues.</p>
+<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:24px">
+ <div style="background:var(--wh);border-left:5px solid var(--g);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">1. A platform strategy, not a product launch</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">The Farm Forward strategy launched in 2013 was a decade-long commitment to AI-first equipment — a platform strategy with a 10-year horizon, not a product announcement. Deere made two defining acquisitions: Blue River Technology (2017, $305M) — which had already built See &amp; Spray's cameras, neural network classification, and precision nozzle control — and Bear Flag Robotics (2021, $250M), which brought autonomous tractor navigation. Combined, they gave Deere sensing intelligence (what to spray) and autonomous movement (where to go). Deere Labs opened in San Francisco to access AI talent. This level of investment over this time horizon is what created the data asset — 500M+ engaged acres — that makes the platform defensible today.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">2. Agronomists embedded in the ML pipeline — not just reviewing outputs</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Early model failures were not algorithmic — they were domain failures. Models trained in winter failed in summer because crops change dramatically through their growth cycle. The fix required agronomists embedded directly in the development team, validating training data, flagging edge cases, and designing seasonal model variants. Domain expertise in the team proved as important as the computer vision capability itself.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">3. The retrofit kit unlocked adoption at scale by changing the economics</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">The original commercial model required purchasing new equipment — limiting adoption to farmers in a buying cycle. The 2024 Retrofit Autonomy kit changed this: existing tractors could be converted without new equipment purchase. Deere redesigned its commercial model, retrained its dealer network, and rebuilt its support infrastructure. The organizational change required was as significant as the engineering work. The retrofit approach is why adoption accelerated rather than plateaued.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">4. Farmer trust was earned through transparency, not assertion</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Farmers are risk-averse about their land. Trust was built by making every AI decision visible and verifiable — farmers could review exactly what the machine had detected and why it had sprayed or not. The AI Operations Center provides full transparency into every field pass. Early adopters were given support to become advocates in their networks. Trust was engineered into the design of the system, not communicated after the fact.</div>
+ </div>
+</div>
+<div style="background:var(--bg);border:1px solid var(--bd);padding:18px 22px">
+ <div style="font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Organizational setup</div>
+ <div style="font-size:15px;color:var(--t2);line-height:1.7">Blue River Technology retained as a semi-autonomous unit in San Francisco — a software company culture inside a hardware company. The Operations Center platform owned as a product with dedicated engineering and data science teams. Dealer network retrained to support AI-enabled equipment alongside traditional hardware sales.</div>
+</div>`,
+},
+fx:{
+0:()=>`<div class="metric-row">${mc('Production decisions automated','80%','Across scheduling, quality control, equipment coordination, and supply chain decisions — covering the full breadth of factory floor operations.')}${mc('New task deployment time','-40%','Digital twin simulation validates new automation tasks in a virtual environment before physical deployment. Eliminates the primary bottleneck to scaling automation across a global factory network.')}${mc('Operational cost reduction','15%','Across high-precision assembly operations. On contract manufacturing margins that are structurally thin, a 15% cost reduction repositions the economics of the business relative to competitors.')}</div><p class="body-p">Foxconn is the world\'s largest contract electronics manufacturer. Its margins are structurally thin — value accrues to design and brand, not assembly. The AI transformation was not an efficiency improvement; it was a structural repositioning of the cost base and a reduction in dependence on labor arbitrage as the primary competitive lever.</p><p class="body-p">The 80% automation figure reflects a platform-level outcome — multiple agents coordinating across production scheduling, quality inspection, equipment management, and logistics — not a single use case. Isolated use cases create local efficiencies; an agent ecosystem creates optimization that spans the full operation. FoxBrain — trained on 50 years of manufacturing data — is the Invent layer: a new AI asset encoding institutional engineering knowledge, with potential to be deployed or licensed beyond Foxconn\'s own factories.</p>`,
+1:()=>`<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:16px">The command center below shows nine active production lines across a single factory building. Each line is managed by a combination of AI agents: a Scheduling agent optimizes production sequence; a Quality agent runs computer vision inspection at line speed; an Equipment agent manages adaptive force control for precision assembly; and a Digital Twin agent maintains a virtual replica of the physical line. Click any production line to open the Digital Twin tab and compare the virtual state the AI expects against the actual physical state. The decision log streams decisions made autonomously (80%) versus flagged for human review (20%).</p>`+buildFXViz(),
+2:()=>`
+<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:24px">Three factors enabled Foxconn to automate 80% of production decisions — in an environment most consider the hardest in the world to scale AI.</p>
+<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:24px">
+ <div style="background:var(--wh);border-left:5px solid var(--g);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">1. Build the coordination layer first — then deploy individual agents</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">The defining architectural decision was to build the multi-agent coordination layer before deploying individual agents. Foxconn recognized early that agents optimizing locally create system-level conflicts — a quality agent flagging a batch for rework that a scheduling agent has already committed to a ship date. By designing the coordination layer first, each new agent could be added without creating system conflicts. This sequencing is why 80% decision automation was achievable — most industrial companies never get past isolated point solutions because they build agents without a coordination architecture.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">2. Digital twin eliminated the physical trial-and-error bottleneck</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Before the digital twin, deploying each new automation task required physical trial-and-error on the production line — downtime, scrap, and risk. This was the primary constraint on scaling automation across a global factory network. The digital twin eliminated it: new tasks are validated in a virtual replica of the physical line before deployment. The 40% reduction in deployment time is the direct result. Every factory in the global network benefits from validation that was done once in simulation.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">3. Workforce transition was managed as a program, not a communication</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Automating 80% of production decisions changed the jobs of hundreds of thousands of workers across multiple countries. Foxconn treated this as a deliberate change management program: communicating clearly which decisions would be automated, retraining workers on exception-handling and AI supervision rather than routine task execution, and managing the psychological impact. The two-tier model — centralized platform standards, factory-level implementation teams — gave local managers ownership of the adoption process, which was essential at Foxconn\'s scale and geographic diversity.</div>
+ </div>
+</div>
+<div style="background:var(--bg);border:1px solid var(--bd);padding:18px 22px">
+ <div style="font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Organizational setup</div>
+ <div style="font-size:15px;color:var(--t2);line-height:1.7">Centralized EAI platform team for agent framework, digital twin, and FoxBrain. Factory-level implementation teams for local deployment and adaptation. Two-tier model: standardization at center, local responsiveness at factory — essential for a globally diverse network.</div>
+</div>`,
+},
+pk:{
+0:()=>`<div class="metric-row">${mc('Annual recurring profit increase','$80M','Approximately 10% of Penske\'s net income, generated through the Catalyst AI platform deployed across the leased fleet business.')}${mc('Customer fuel savings','$300K/week','One fleet customer reduced fuel costs by $300,000 per week. Catalyst AI identifies two types of waste: unnecessary idling (engine running while stationary — diesel trucks burn fuel continuously when idling) and underutilisation (trucks not generating revenue relative to fleet peers). Idling reduction alone drove the $300K weekly saving.')}${mc('New business model','Software subscriptions','Catalyst AI is sold as a software subscription on top of existing truck leases. 15% of customers pay for benchmarking and recommendations access — recurring revenue from a data asset that had existed but been unused for 10 years.')}</div><p class="body-p">Penske manages a leased fleet of 450,000 commercial trucks for customers across North America. The data from those trucks had been accumulating for 10 years. Catalyst AI ingested 57 billion data points from the fleet to benchmark performance and surface actionable recommendations on fuel efficiency, maintenance, and utilization.</p><p class="body-p">The value was in two places: internal asset management decisions (optimizing Penske\'s own fleet of 30,000-40,000 trucks) and external customer value (surfacing insights that caused customers to expand their Penske truck leases to gain full-fleet visibility). The $80M annual recurring profit increase is the combination of both.</p>`,
+1:()=>`<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:16px">The dashboard below shows a fleet command view. The truck grid represents the leased fleet: green trucks have active fuel optimization in effect, amber have triggered idling alerts (engine on for 23+ minutes with no vehicle movement), red have maintenance flags. Click any recommendation on the right to see the AI reasoning alongside the parallel Excel model Penske built to make every calculation transparent. Fleet managers can audit every figure before acting on a recommendation — this transparency was the primary trust-building mechanism.</p>`+buildPKViz(),
+2:()=>`
+<p style="font-size:16px;color:var(--t2);line-height:1.75;margin-bottom:24px">Three factors explain why Penske succeeded where multiple prior attempts with the same underlying data had failed.</p>
+<div style="display:flex;flex-direction:column;gap:2px;margin-bottom:24px">
+ <div style="background:var(--wh);border-left:5px solid var(--g);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">1. Data readiness was treated as the prerequisite — not a parallel track</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Previous attempts to use Penske\'s fleet data had failed because the data was not production-ready. The data existed — 10 years of GPS, diagnostics, fuel, and maintenance records from 450,000 trucks — but false outliers and sensor errors made it untrustworthy. Penske invested several years in data cleaning and validation pipelines before Catalyst AI development began. That multi-year preparation is what made the subsequent one-year deployment cycle possible. Data readiness was not a dependency to be resolved during the build — it was the first milestone.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">2. Trust was built by making the AI explainable — not by asserting its accuracy</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Fleet managers and drivers are skeptical of recommendations they cannot verify. Penske built parallel Excel models that showed exactly how the AI had calculated every recommendation — the same data, the same math, in a format users could audit themselves. This transparency was the trust mechanism. It also forced the team to confront data accuracy problems early, because every incorrect recommendation was immediately visible. The explainability work was as important as the recommendation engine itself.</div>
+ </div>
+ <div style="background:var(--wh);padding:22px 26px;border:1px solid var(--bd);border-left:5px solid var(--g)">
+ <div style="font-size:20px;font-weight:600;color:var(--t1);margin-bottom:8px">3. Three-month free pilots de-risked adoption for customers before asking for commitment</div>
+ <div style="font-size:16px;color:var(--t2);line-height:1.75">Penske did not ask customers to pay for a capability they had never seen deliver value. Three-month free pilots demonstrated measurable ROI in each customer\'s actual fleet before any commercial commitment was required. 15% of customers converted to paid service. The pilot model served two purposes: it built customer trust, and it revealed exactly which customers would generate sufficient value to justify the investment in onboarding and customer success. The pilot was the adoption mechanism — not a sales tactic.</div>
+ </div>
+</div>
+<div style="background:var(--bg);border:1px solid var(--bd);padding:18px 22px">
+ <div style="font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:8px">Organizational setup</div>
+ <div style="font-size:15px;color:var(--t2);line-height:1.7">\u2022 Catalyst AI operates as a distinct product line within Penske, separate from the core truck leasing business.<br>\u2022 New capabilities built for the first time: data engineering, product management, software sales, and customer success.<br>\u2022 Building these organizational capabilities alongside the technical platform was as important as the platform itself.</div>
+</div>`,
+},
+};
+
+function getArc(c,i){return arcs[c][i]();}
+['rt','jd','fx','pk'].forEach(c=>{
+ document.getElementById('ab-'+c).innerHTML=getArc(c,0);
+});
+// ── MOCKUP BUILDERS ──────────────────────────────────────────────
+function buildRTViz(){
+ return`<p style="font-size:14px;color:var(--t3);margin-bottom:10px;font-style:italic">Illustrative — Future Scheduling Platform. Click any recommendation to review AI reasoning, then accept or override.</p>
+<div class="fsp-shell">
+<div class="fsp-bar"><span class="fsp-bar-t">Future Scheduling Platform — Pilbara Operations</span><span style="font-size:11px;color:#3a5070">Live · 14 Apr 2026 · 06:34 AWST</span></div>
+<div class="fsp-kpi-row">
+ <div class="fsp-kpi"><div class="fsp-kpi-v">274,200 t</div><div class="fsp-kpi-l">Today\'s shipment</div></div>
+ <div class="fsp-kpi"><div class="fsp-kpi-v">98.4%</div><div class="fsp-kpi-l">Plan adherence</div></div>
+ <div class="fsp-kpi"><div class="fsp-kpi-v" id="rt-pend-kpi">3 pending</div><div class="fsp-kpi-l">AI recommendations</div></div>
+ <div class="fsp-kpi"><div class="fsp-kpi-v">62.1% Fe</div><div class="fsp-kpi-l">Blend spec</div></div>
+ <div class="fsp-kpi"><div class="fsp-kpi-v">94.7%</div><div class="fsp-kpi-l">Algorithm confidence</div></div>
+</div>
+<div class="fsp-main">
+ <div class="fsp-map">
+ <svg width="100%" height="100%" viewBox="0 0 320 380" style="display:block">
+ <rect width="320" height="380" fill="#071018"/>
+ <text x="14" y="22" font-size="10" fill="#1e4060" font-family="DM Sans,sans-serif" font-weight="600" letter-spacing=".06em">MINE SITES</text>
+ <circle cx="44" cy="62" r="10" fill="#0d2010" stroke="#009a44" stroke-width="1.5"/>
+ <text x="44" y="66" text-anchor="middle" font-size="8" fill="#009a44" font-family="DM Sans,sans-serif" font-weight="600">GD</text>
+ <text x="44" y="79" text-anchor="middle" font-size="8" fill="#2a5040" font-family="DM Sans,sans-serif">Gudai-Darri</text>
+ <circle cx="44" cy="135" r="10" fill="#0d2010" stroke="#009a44" stroke-width="1.5"/>
+ <text x="44" y="139" text-anchor="middle" font-size="8" fill="#009a44" font-family="DM Sans,sans-serif" font-weight="600">HD</text>
+ <text x="44" y="152" text-anchor="middle" font-size="8" fill="#2a5040" font-family="DM Sans,sans-serif">Hope Downs</text>
+ <circle cx="44" cy="208" r="10" fill="#0d2010" stroke="#1e5a30" stroke-width="1"/>
+ <text x="44" y="212" text-anchor="middle" font-size="8" fill="#1e5a30" font-family="DM Sans,sans-serif" font-weight="600">B4</text>
+ <text x="44" y="225" text-anchor="middle" font-size="8" fill="#1a3a28" font-family="DM Sans,sans-serif">Brockman 4</text>
+ <circle cx="44" cy="280" r="10" fill="#0d2010" stroke="#009a44" stroke-width="1.5"/>
+ <text x="44" y="284" text-anchor="middle" font-size="8" fill="#009a44" font-family="DM Sans,sans-serif" font-weight="600">YD</text>
+ <text x="44" y="297" text-anchor="middle" font-size="8" fill="#2a5040" font-family="DM Sans,sans-serif">Yandicoogina</text>
+ <line x1="115" y1="40" x2="115" y2="330" stroke="#1a2840" stroke-width="1" stroke-dasharray="3 3"/>
+ <text x="115" y="32" text-anchor="middle" font-size="9" fill="#1e3050" font-family="DM Sans,sans-serif" font-weight="600">RAIL</text>
+ <path d="M54 62 Q115 98 115 165" fill="none" stroke="#1a4060" stroke-width="1.5"/>
+ <path d="M54 135 Q84 150 115 165" fill="none" stroke="#1a4060" stroke-width="1.5"/>
+ <path d="M54 208 Q88 212 115 215" fill="none" stroke="#1a3050" stroke-width="1.2"/>
+ <path d="M54 280 Q88 258 115 250" fill="none" stroke="#1a4060" stroke-width="1.5"/>
+ <rect x="93" y="148" width="44" height="17" rx="2" fill="#0d1a2e" stroke="#1e3858" stroke-width="1"/>
+ <text x="115" y="160" text-anchor="middle" font-size="8" fill="#3a7090" font-family="DM Sans,sans-serif">Car Dumpers</text>
+ <line x1="137" y1="165" x2="228" y2="238" stroke="#1a3050" stroke-width="2"/>
+ <line x1="137" y1="180" x2="228" y2="252" stroke="#1a3050" stroke-width="1.5" stroke-dasharray="3 3"/>
+ <rect x="228" y="228" width="60" height="18" rx="2" fill="#0d1a2e" stroke="#1e3858" stroke-width="1"/>
+ <text x="258" y="240" text-anchor="middle" font-size="8" fill="#3a7090" font-family="DM Sans,sans-serif">Cape Lambert B</text>
+ <rect x="228" y="252" width="60" height="18" rx="2" fill="#0d1a2e" stroke="#1e3858" stroke-width="1"/>
+ <text x="258" y="264" text-anchor="middle" font-size="8" fill="#3a7090" font-family="DM Sans,sans-serif">Parker Point</text>
+ <rect x="228" y="276" width="60" height="18" rx="2" fill="#0d1a2e" stroke="#1e3858" stroke-width="1"/>
+ <text x="258" y="288" text-anchor="middle" font-size="8" fill="#3a7090" font-family="DM Sans,sans-serif">Dampier</text>
+ <text x="160" y="348" text-anchor="middle" font-size="9" fill="#1e3050" font-family="DM Sans,sans-serif">ML + Optimisation + Simulation + Heuristics</text>
+ <circle id="rt-t1" cx="115" cy="165" r="5" fill="#4a9fd4" opacity=".9"/>
+ <circle id="rt-t2" cx="44" cy="135" r="4" fill="#2a7090" opacity=".8"/>
+ <circle id="rt-t3" cx="44" cy="62" r="4" fill="#2a7090" opacity=".7"/>
+ </svg>
+ </div>
+ <div class="fsp-rp">
+ <div class="fsp-rp-hd">AI recommendations <span class="fsp-badge" id="rt-rc-badge">3 pending</span></div>
+ <div class="fsp-rlist">
+ <div class="fsp-ri" id="rt-r1" onclick="rtToggle(\'rt-r1\')">
+ <div class="fsp-ri-top"><div><div class="fsp-ri-title">Resequence Brockman 4 trains <span class="fsp-pill pend" id="rt-r1-pill">Pending</span></div><div class="fsp-ri-sub">Car Dumper 3 → Cape Lambert B</div></div><div class="fsp-ri-val">+8,400 t</div></div>
+ <div class="fsp-ri-det" id="rt-r1-det">
+ <div class="fsp-reason">Delaying RT-4441 by 22 min and advancing RT-4452 avoids stockyard congestion at 09:15. Net uplift: 8,400t at Pilbara Blend specification vs. downgrade to SP10.</div>
+ <div class="fsp-conf"><div class="fsp-conf-bar"><div class="fsp-conf-fill" style="width:91%"></div></div><div class="fsp-conf-lbl">91% confidence</div></div>
+ <div class="fsp-acts" id="rt-r1-acts"><button class="fsp-btn acc" onclick="rtDecide(event,\'rt-r1\',\'Accept\')">Accept</button><button class="fsp-btn ovr" onclick="rtDecide(event,\'rt-r1\',\'Override\')">Override</button></div>
+ </div>
+ </div>
+ <div class="fsp-ri" id="rt-r2" onclick="rtToggle(\'rt-r2\')">
+ <div class="fsp-ri-top"><div><div class="fsp-ri-title">Advance Hope Downs shipload <span class="fsp-pill pend" id="rt-r2-pill">Pending</span></div><div class="fsp-ri-sub">Parker Point Berth 2 · MV Iron Empress</div></div><div class="fsp-ri-val">+2.1 hrs</div></div>
+ <div class="fsp-ri-det" id="rt-r2-det">
+ <div class="fsp-reason">Weather window closing at Parker Point by 14:00. Moving shipload from 13:30 to 11:20 secures full cargo. Algorithm has pre-computed the optimal stockyard draw-down sequence.</div>
+ <div class="fsp-conf"><div class="fsp-conf-bar"><div class="fsp-conf-fill" style="width:87%"></div></div><div class="fsp-conf-lbl">87% confidence</div></div>
+ <div class="fsp-acts" id="rt-r2-acts"><button class="fsp-btn acc" onclick="rtDecide(event,\'rt-r2\',\'Accept\')">Accept</button><button class="fsp-btn ovr" onclick="rtDecide(event,\'rt-r2\',\'Override\')">Override</button></div>
+ </div>
+ </div>
+ <div class="fsp-ri" id="rt-r3" onclick="rtToggle(\'rt-r3\')">
+ <div class="fsp-ri-top"><div><div class="fsp-ri-title">Blend adjustment — Gudai-Darri <span class="fsp-pill pend" id="rt-r3-pill">Pending</span></div><div class="fsp-ri-sub">PB Fines / Robe Valley ratio</div></div><div class="fsp-ri-val">Fe +0.2%</div></div>
+ <div class="fsp-ri-det" id="rt-r3-det">
+ <div class="fsp-reason">Pilbara Blend Fines tracking Fe 61.9%, 0.3% below customer midpoint. Increasing Gudai-Darri proportion by 8% over next 3 trains brings cargo to 62.1% — optimal for Japanese mills on this vessel.</div>
+ <div class="fsp-conf"><div class="fsp-conf-bar"><div class="fsp-conf-fill" style="width:96%"></div></div><div class="fsp-conf-lbl">96% confidence</div></div>
+ <div class="fsp-acts" id="rt-r3-acts"><button class="fsp-btn acc" onclick="rtDecide(event,\'rt-r3\',\'Accept\')">Accept</button><button class="fsp-btn ovr" onclick="rtDecide(event,\'rt-r3\',\'Override\')">Override</button></div>
+ </div>
+ </div>
+ <div style="padding:8px;text-align:center;font-size:11px;color:#2a4060">50 schedulers · 3-month payback · 9-month deployment</div>
+ </div>
+ </div>
+</div>
+<div class="fsp-foot"><span>Scheduling complexity: more decision options than atoms in the universe</span><span>1 million tons per day · Pilbara, WA</span></div>
+</div>`;
+}
+
+function buildJDViz(){
+ var weedMap=[];
+ for(var r=0;r<10;r++){weedMap[r]=[];for(var c=0;c<13;c++)weedMap[r][c]=Math.random()<0.26;}
+ window._jdWeedMap=weedMap;
+ var rows='';
+ for(var r=0;r<10;r++){for(var cc=0;cc<13;cc++){var tip=weedMap[r][cc]?'Weed · Spray':'Crop · No spray';rows+=`<div class="jd-cell" id="jdc-${r}-${cc}" data-tip="${tip}" data-r="${r}" data-c="${cc}"></div>`;}}
+ return`<p style="font-size:14px;color:var(--t3);margin-bottom:10px;font-style:italic">Illustrative — See & Spray Operations Center. Scan animates live. Click any cell to inspect the AI decision.</p>
+<div class="jd-shell">
+<div class="jd-bar"><span class="jd-bar-t">Operations Center — Field 14B · Iowa · Soybean</span><span style="font-size:11px;color:#3a6820">Machine 9RX-441 · Connected · 06:34 CDT</span></div>
+<div class="jd-kpis">
+ <div class="jd-kpi"><div class="jd-kpi-v" id="jd-acres">0.0</div><div class="jd-kpi-l">Acres covered</div></div>
+ <div class="jd-kpi"><div class="jd-kpi-v" id="jd-sav">$0</div><div class="jd-kpi-l">Saved ($)</div></div>
+ <div class="jd-kpi"><div class="jd-kpi-v" id="jd-pct">—</div><div class="jd-kpi-l">Reduction vs. broadcast</div></div>
+ <div class="jd-kpi"><div class="jd-kpi-v" id="jd-decs">0</div><div class="jd-kpi-l">Decisions made</div></div>
+ <div class="jd-kpi"><div class="jd-kpi-v">97.2%</div><div class="jd-kpi-l">Model confidence</div></div>
+</div>
+<div class="jd-main">
+ <div class="jd-field-area">
+ <div class="jd-fhd"><span class="jd-fhd-t">Live field scan — 2,100 sq ft/sec</span><span class="jd-fhd-s" id="jd-scan-st">Scanning row 1 of 10...</span></div>
+ <div style="position:relative;padding:8px">
+ <div class="jd-grid" id="jd-grid" style="grid-template-columns:repeat(13,1fr)">${rows}</div>
+ <div class="jd-scanbar" id="jd-scanbar" style="top:26px"></div>
+ </div>
+ <div style="display:flex;gap:12px;padding:0 8px 8px;align-items:center;flex-wrap:wrap">
+ <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;background:#0d2e12;border:1px solid #1a4a1a;border-radius:2px"></div><span style="font-size:12px;color:#2a6030">Crop — no spray</span></div>
+ <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;background:#320d08;border:1px solid #7a2018;border-radius:2px"></div><span style="font-size:12px;color:#6a3020">Weed — sprayed</span></div>
+ <div style="margin-left:auto"><button onclick="jdToggle()" id="jd-btn" style="background:#1a4a18;color:#70b850;border:none;font-size:12px;padding:5px 12px;border-radius:2px;cursor:pointer;font-weight:600">Pause</button></div>
+ </div>
+ </div>
+ <div class="jd-side">
+ <div class="jd-ss"><div class="jd-sh">Decision feed</div><div class="jd-feed" id="jd-feed"></div></div>
+ <div class="jd-ss">
+ <div class="jd-sh">Session savings</div>
+ <div class="jd-sav">
+ <div class="jd-sv"><span class="jd-sl">Herbicide avoided</span><span class="jd-svv" id="jd-vol">0 oz</span></div>
+ <div class="jd-sbar"><div class="jd-sfill" id="jd-sbar-fill" style="width:0%"></div></div>
+ <div class="jd-sv" style="margin-top:4px"><span class="jd-sl">Cost saved this field</span><span class="jd-svv" id="jd-cost">$0.00</span></div>
+ </div>
+ </div>
+ <div class="jd-ss" style="flex:1">
+ <div class="jd-sh">Model performance by crop</div>
+ <div class="jd-model">
+ <div class="jd-mrow"><span class="jd-ml">Corn</span><div class="jd-mb"><div class="jd-mf corn" style="width:96%"></div></div><span class="jd-mp">96%</span></div>
+ <div class="jd-mrow"><span class="jd-ml">Soybean</span><div class="jd-mb"><div class="jd-mf soy" style="width:97%"></div></div><span class="jd-mp">97%</span></div>
+ <div class="jd-mrow"><span class="jd-ml">Wheat</span><div class="jd-mb"><div class="jd-mf wheat" style="width:93%"></div></div><span class="jd-mp">93%</span></div>
+ </div>
+ </div>
+ </div>
+</div>
+<div class="jd-foot"><span>See & Spray · 59% avg reduction · 5M acres in 2025</span><span>Data uploaded to Operations Center cloud every 30 seconds</span></div>
+</div>`;
+}
+
+function buildFXViz(){
+ var lines=[
+ {n:'Line C-01',task:'iPhone enclosure assembly',st:'ok',ag:['s','q','e','t'],rate:94},
+ {n:'Line C-02',task:'Screw tightening — AI robot',st:'ok',ag:['e','t'],rate:97},
+ {n:'Line C-03',task:'Cable insertion — adaptive',st:'warn',ag:['e','q','t'],rate:81},
+ {n:'Line C-04',task:'PCB quality inspection',st:'ok',ag:['q','t'],rate:99},
+ {n:'Line C-05',task:'Component placement',st:'ok',ag:['s','e','t'],rate:96},
+ {n:'Line C-06',task:'Final assembly — new task',st:'ok',ag:['t'],rate:88},
+ {n:'Line C-07',task:'Screen attach — force ctrl',st:'ok',ag:['e','q'],rate:95},
+ {n:'Line C-08',task:'Battery placement',st:'issue',ag:['e','t'],rate:67},
+ {n:'Line C-09',task:'Packing & outbound',st:'ok',ag:['s','q'],rate:100}
+ ];
+ window._fxLines=lines;
+ var lh=lines.map((l,i)=>{
+ var ag=l.ag.map(a=>`<span class="fx-ab ${a}">${a.toUpperCase()}</span>`).join('');
+ return`<div class="fx-line" id="fxl-${i}" onclick="fxSel(${i})"><div class="fx-lhd"><span class="fx-lname">${l.n}</span><div class="fx-sdot ${l.st}"></div></div><div class="fx-ltask">${l.task}</div><div class="fx-agents">${ag}</div><div class="fx-lrate"><div class="fx-lrbar"><div class="fx-lrfill" style="width:${l.rate}%"></div></div><span class="fx-lrtxt">${l.rate}%</span></div></div>`;
+ }).join('');
+ return`<p style="font-size:14px;color:var(--t3);margin-bottom:10px;font-style:italic">Illustrative — Foxconn Smart Factory Command. Click any production line to open the Digital Twin comparison. Decision log streams live.</p>
+<div class="fx-shell">
+<div class="fx-bar"><span class="fx-bar-t">Smart Factory Command — Zhengzhou · Building C</span><span style="font-size:11px;color:#2a3858">4 agents active · 80% decisions automated</span></div>
+<div class="fx-kpis">
+ <div class="fx-kpi"><div class="fx-kpi-v" id="fx-dec-kpi">0</div><div class="fx-kpi-l">Decisions automated</div></div>
+ <div class="fx-kpi"><div class="fx-kpi-v">80%</div><div class="fx-kpi-l">Automation rate</div></div>
+ <div class="fx-kpi"><div class="fx-kpi-v" id="fx-def-kpi">0</div><div class="fx-kpi-l">Defects caught</div></div>
+ <div class="fx-kpi"><div class="fx-kpi-v">99.1%</div><div class="fx-kpi-l">Line uptime</div></div>
+ <div class="fx-kpi"><div class="fx-kpi-v">15%</div><div class="fx-kpi-l">Cost reduction</div></div>
+</div>
+<div class="fx-main">
+ <div class="fx-floor">
+ <div class="fx-floor-hd">Factory floor — 9 production lines · click any line to inspect</div>
+ <div class="fx-lines" id="fx-lines">${lh}</div>
+ <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+ <div style="display:flex;align-items:center;gap:4px"><span class="fx-ab s">S</span><span style="font-size:11px;color:#204050">Scheduling</span></div>
+ <div style="display:flex;align-items:center;gap:4px"><span class="fx-ab q">Q</span><span style="font-size:11px;color:#204050">Quality</span></div>
+ <div style="display:flex;align-items:center;gap:4px"><span class="fx-ab e">E</span><span style="font-size:11px;color:#204050">Equipment</span></div>
+ <div style="display:flex;align-items:center;gap:4px"><span class="fx-ab t">T</span><span style="font-size:11px;color:#204050">Digital twin</span></div>
+ </div>
+ </div>
+ <div class="fx-right">
+ <div class="fx-rtabs">
+ <button class="fx-rtab active" onclick="fxTab(\'decisions\',this)">Decision log</button>
+ <button class="fx-rtab" onclick="fxTab(\'twin\',this)">Digital twin</button>
+ </div>
+ <div class="fx-panel active" id="fx-p-decisions"><div class="fx-feed" id="fx-feed"></div><div class="fx-feed-foot" id="fx-auto-stat">Automated: 0 · Human review: 0</div></div>
+ <div class="fx-panel" id="fx-p-twin"><div class="fx-twin" id="fx-twin-body"><div style="font-size:13px;color:#3a5070;padding:8px;line-height:1.6">Select a production line to compare its virtual (digital twin) vs. actual physical state.</div></div></div>
+ </div>
+</div>
+<div class="fx-foot"><span>4 AI agents: Scheduling · Quality · Equipment · Digital Twin</span><span>FoxBrain: 50-year manufacturing knowledge base</span></div>
+</div>`;
+}
+
+function buildPKViz(){
+ var trucks=[];
+ for(var i=0;i<100;i++){
+ var s=['normal','normal','normal','saving','saving','alert','idle'][Math.floor(Math.random()*7)];
+ var tips={'normal':'On route · Performance nominal','saving':'Fuel optimisation active · Saving $12/hr','alert':'Idle alert · Engine on · No activity 23 min','idle':'Excessive idling · $340/week cost · Recommendation pending'};
+ trucks.push({s:s,tip:tips[s]||'Nominal'});
+ }
+ window._pkTrucks=trucks;
+ var tg=trucks.map((t,i)=>`<div class="pk-truck ${t.s}" id="pkt-${i}" data-tip="${t.tip}"></div>`).join('');
+ var recs=[
+ {title:'Reduce idling — Truck #RT-4421',save:'$340/week',sub:'Route 9 · Chicago IL · Engine on 23 min no activity',reason:'This truck has idled for an average of 47 minutes per shift over the past 14 days. Peer benchmark: 8 minutes. Recommend driver coaching intervention and automated engine-off at 10 minutes.',excel:[['Metric','This truck','Fleet avg'],['Idle time/shift','47 min','8 min'],['Fuel wasted','$340/wk','$62/wk']]},
+ {title:'Reroute to reduce fuel — Truck #RT-8834',save:'$190/week',sub:'I-80 corridor · Denver CO · Route efficiency 67%',reason:'Current route is 12% longer than optimal given traffic patterns 6-8am. AI route recommendation reduces average fuel spend by $190/week based on fleet benchmark of similar routes.',excel:[['Metric','Current','Optimal'],['Route efficiency','67%','94%'],['Weekly fuel','$840','$650']]},
+ {title:'Schedule maintenance — Truck #RT-2298',save:'Avoid $4,200',sub:'Engine code P0420 · 240k miles · Catalyst degradation',reason:'Engine diagnostic indicates catalyst degradation. Peer analysis: trucks with this code pattern average $4,200 in unplanned repair costs if not addressed within 2 weeks. Scheduled maintenance cost: $380.',excel:[['Scenario','Planned','Unplanned'],['Repair cost','$380','$4,200'],['Downtime','0.5 days','3.2 days']]}
+ ];
+ window._pkRecs=recs;
+ var rh=recs.map((r,i)=>`<div class="pk-rec" id="pkr-${i}" onclick="pkToggle(${i})">
+ <div class="pk-rec-top"><div><div class="pk-rec-title">${r.title}</div><div class="pk-rec-sub">${r.sub}</div></div><div class="pk-rec-save">${r.save}</div></div>
+ <div class="pk-rec-det" id="pkr-det-${i}">
+ <div class="pk-rec-reason">${r.reason}</div>
+ <div class="pk-excel"><div class="pk-excel-lbl">Verified calculation</div>${r.excel.map(row=>`<div class="pk-excel-row">${row.map(cell=>`<div class="pk-excel-cell">${cell}</div>`).join('')}</div>`).join('')}</div>
+ <button class="pk-act-btn" onclick="pkAct(event,${i})">Mark as actioned</button>
+ </div>
+ </div>`).join('');
+ return`<p style="font-size:14px;color:var(--t3);margin-bottom:10px;font-style:italic">Illustrative — Catalyst AI Fleet Command. Click any recommendation to see the AI reasoning and the parallel Excel verification model. Click a truck to inspect it.</p>
+<div class="pk-shell">
+<div class="pk-bar"><span class="pk-bar-t">Catalyst AI Fleet Command</span><span style="font-size:11px;color:#4a5868">450,000 trucks · Live · 14 Apr 2026</span></div>
+<div class="pk-kpis">
+ <div class="pk-kpi"><div class="pk-kpi-v" id="pk-savings">$0</div><div class="pk-kpi-l">Fleet savings today ($)</div></div>
+ <div class="pk-kpi"><div class="pk-kpi-v" id="pk-recs">3</div><div class="pk-kpi-l">Active recommendations</div></div>
+ <div class="pk-kpi"><div class="pk-kpi-v">4.2%</div><div class="pk-kpi-l">Above fleet avg efficiency</div></div>
+ <div class="pk-kpi"><div class="pk-kpi-v">97.3%</div><div class="pk-kpi-l">Data accuracy</div></div>
+ <div class="pk-kpi"><div class="pk-kpi-v">$80M</div><div class="pk-kpi-l">Annual recurring profit</div></div>
+</div>
+<div class="pk-main">
+ <div class="pk-fleet">
+ <div class="pk-fleet-hd">Fleet snapshot — 100 of 450,000 trucks shown</div>
+ <div class="pk-truck-grid" id="pk-truck-grid">${tg}</div>
+ <div class="pk-legend">
+ <div class="pk-leg"><div class="pk-leg-dot" style="background:#d8e4f0;border:1px solid #a8c0d8"></div>On route · nominal</div>
+ <div class="pk-leg"><div class="pk-leg-dot" style="background:#c8e8d0;border:1px solid #80b890"></div>Optimisation active</div>
+ <div class="pk-leg"><div class="pk-leg-dot" style="background:#f0d8b0;border:1px solid #c89040"></div>Alert: action needed</div>
+ <div class="pk-leg"><div class="pk-leg-dot" style="background:#f0c890;border:1px solid #c87820"></div>Excessive idling</div>
+ </div>
+ <div class="pk-metrics">
+ <div class="pk-metric"><div class="pk-mv" id="pk-idle-count">0</div><div class="pk-ml">Idling alerts</div></div>
+ <div class="pk-metric"><div class="pk-mv">57B</div><div class="pk-ml">Data points ingested</div></div>
+ <div class="pk-metric"><div class="pk-mv">15%</div><div class="pk-ml">Customers on paid tier</div></div>
+ </div>
+ </div>
+ <div class="pk-side">
+ <div class="pk-sh">Recommendations — with verified calculation</div>
+ <div class="pk-rec-list">${rh}</div>
+ </div>
+</div>
+<div class="pk-foot"><span>Catalyst AI · 57B data points · 450,000 trucks</span><span>Free 3-month pilot → paid service conversion</span></div>
+</div>`;
+}
+
+// ── MOCKUP INTERACTION HANDLERS ──────────────────────────────────
+var _rtPend=3;
+function rtToggle(id){
+ var el=document.getElementById(id);
+ var det=document.getElementById(id+'-det');
+ if(!el||!det)return;
+ if(el.classList.contains('acc')||el.classList.contains('ovr'))return;
+ var open=det.classList.contains('show');
+ document.querySelectorAll('.fsp-ri-det').forEach(d=>d.classList.remove('show'));
+ if(!open)det.classList.add('show');
+}
+function rtDecide(e,id,action){
+ e.stopPropagation();
+ var el=document.getElementById(id),pill=document.getElementById(id+'-pill'),acts=document.getElementById(id+'-acts');
+ if(!el)return;
+ el.classList.add(action==='Accept'?'acc':'ovr');
+ pill.className='fsp-pill '+(action==='Accept'?'acc':'ovr');
+ pill.textContent=action==='Accept'?'Accepted':'Overridden';
+ acts.innerHTML='<span style="font-size:11px;color:#2a4060">Decision logged</span>';
+ _rtPend--;
+ var b=document.getElementById('rt-rc-badge'),k=document.getElementById('rt-pend-kpi');
+ if(b)b.textContent=_rtPend>0?_rtPend+' pending':'All reviewed';
+ if(k)k.textContent=_rtPend>0?_rtPend+' pending':'All reviewed';
+}
+
+var _rtT=0,_rtInt=null;
+function initRTAnim(){
+ if(_rtInt)clearInterval(_rtInt);
+ _rtInt=setInterval(function(){
+ _rtT+=0.012;
+ var t1=document.getElementById('rt-t1'),t2=document.getElementById('rt-t2'),t3=document.getElementById('rt-t3');
+ if(!t1)return clearInterval(_rtInt);
+ var p1=_rtT%1,x1=p1<0.6?115+(228-115)*(p1/0.6):228,y1=p1<0.6?165+(238-165)*(p1/0.6):238;
+ t1.setAttribute('cx',Math.round(x1));t1.setAttribute('cy',Math.round(y1));
+ var p2=(_rtT+0.35)%1,x2=p2<0.5?44+(115-44)*(p2/0.5):115,y2=p2<0.5?135+(165-135)*(p2/0.5):165;
+ t2.setAttribute('cx',Math.round(x2));t2.setAttribute('cy',Math.round(y2));
+ var p3=(_rtT+0.7)%1,x3=p3<0.5?44+(115-44)*(p3/0.5):115,y3=p3<0.5?62+(165-62)*(p3/0.5):165;
+ t3.setAttribute('cx',Math.round(x3));t3.setAttribute('cy',Math.round(y3));
+ },50);
+}
+
+var _jdRow=0,_jdCol=0,_jdRun=true,_jdInt=null,_jdWC=0,_jdCC=0,_jdTot=0,_jdVol=0,_jdCost=0;
+function initJDAnim(){
+ if(_jdInt)clearInterval(_jdInt);
+ _jdRow=0;_jdCol=0;_jdWC=0;_jdCC=0;_jdTot=0;_jdVol=0;_jdCost=0;_jdRun=true;
+ _jdInt=setInterval(function(){
+ if(!_jdRun||_jdRow>=10)return;
+ var wm=window._jdWeedMap;if(!wm)return;
+ var el=document.getElementById('jdc-'+_jdRow+'-'+_jdCol);
+ if(!el)return;
+ el.classList.remove('scanning');
+ var isW=wm[_jdRow][_jdCol];
+ el.classList.add(isW?'weed':'crop');
+ _jdTot++;
+ if(isW){_jdWC++;_jdVol+=11;_jdCost+=0.38;addJDDec('weed',_jdRow,_jdCol);}
+ else{_jdCC++;if(_jdTot%7===0)addJDDec('crop',_jdRow,_jdCol);}
+ _jdCol++;
+ if(_jdCol>=13){_jdCol=0;_jdRow++;}
+ if(_jdRow<10){var nx=document.getElementById('jdc-'+_jdRow+'-'+_jdCol);if(nx)nx.classList.add('scanning');}
+ var sb=document.getElementById('jd-scanbar');if(sb)sb.style.top=(26+_jdRow*26)+'px';
+ var ss=document.getElementById('jd-scan-st');if(ss)ss.textContent=_jdRow<10?'Scanning row '+(_jdRow+1)+' of 10...':'Field complete';
+ if(_jdTot%4===0){
+ var a=document.getElementById('jd-acres');if(a)a.textContent=((_jdTot/(13*10))*120).toFixed(1);
+ var sv=document.getElementById('jd-sav');if(sv)sv.textContent='$'+Math.round(_jdCost);
+ var p=document.getElementById('jd-pct');if(p&&_jdTot>0)p.textContent=Math.round((_jdCC/_jdTot)*100)+'%';
+ var d=document.getElementById('jd-decs');if(d)d.textContent=_jdTot;
+ var v=document.getElementById('jd-vol');if(v)v.textContent=Math.round(_jdVol)+' oz';
+ var co=document.getElementById('jd-cost');if(co)co.textContent='$'+_jdCost.toFixed(2);
+ var bf=document.getElementById('jd-sbar-fill');if(bf)bf.style.width=Math.min((_jdVol/6000)*100,100)+'%';
+ }
+ },140);
+}
+function addJDDec(type,r,c){
+ var feed=document.getElementById('jd-feed');if(!feed)return;
+ var item=document.createElement('div');item.className='jd-di';
+ item.innerHTML=type==='weed'?`<div class="jd-dd weed"></div><span class="jd-dt">R${r+1} C${c+1} · Palmer amaranth</span><span class="jd-da weed">Sprayed</span>`:`<div class="jd-dd crop"></div><span class="jd-dt">R${r+1} C${c+1} · Soybean</span><span class="jd-da crop">No spray</span>`;
+ feed.insertBefore(item,feed.firstChild);
+ if(feed.children.length>12)feed.removeChild(feed.lastChild);
+}
+function jdToggle(){
+ _jdRun=!_jdRun;
+ var btn=document.getElementById('jd-btn');
+ if(btn){btn.textContent=_jdRun?'Pause':'Resume';btn.style.background=_jdRun?'#1a4a18':'#2a3a18';}
+}
+
+var _fxDT=0,_fxDA=0,_fxDH=0,_fxDef=0,_fxInt=null,_fxSel=null;
+var _fxTypes=[
+ {t:'s',texts:['Batch size adjusted: Line C-01 +12%, Line C-09 -8%','Shift handover plan generated — no intervention required','Production sequence reordered for digital-twin-validated task','Scheduling: 3 lines coordinated for shared batch delivery']},
+ {t:'q',texts:['Surface defect — PCB line C-04, unit #4421 flagged','Quality check passed — 847 consecutive units within spec','Solder joint anomaly — line C-04 unit #4438, rework','Micro-scratch at 0.2mm — below threshold, logged only']},
+ {t:'e',texts:['Force calibration adjusted — C-03 cable insertion +0.3 Nm','Robot arm speed reduced 8% — load variance detected','Equipment coordination: C-01 and C-05 synchronized','Predictive alert: C-08 drive motor, maintenance in 4h']}
+];
+function initFXFeed(){
+ if(_fxInt)clearInterval(_fxInt);
+ _fxInt=setInterval(function(){
+ var feed=document.getElementById('fx-feed');if(!feed)return;
+ var dt=_fxTypes[Math.floor(Math.random()*3)];
+ var txt=dt.texts[Math.floor(Math.random()*dt.texts.length)];
+ var isAuto=Math.random()<0.80;
+ _fxDT++;if(isAuto)_fxDA++;else _fxDH++;
+ if(dt.t==='q'&&Math.random()<0.3)_fxDef++;
+ var item=document.createElement('div');item.className='fx-di';
+ item.innerHTML=`<span class="fx-dtype ${dt.t}">${dt.t==='s'?'Sched':dt.t==='q'?'Quality':'Equip'}</span><span class="fx-dtxt">${txt}</span><span class="fx-dauto">${isAuto?'Auto':'Review'}</span>`;
+ feed.insertBefore(item,feed.firstChild);
+ if(feed.children.length>14)feed.removeChild(feed.lastChild);
+ var dc=document.getElementById('fx-dec-kpi');if(dc)dc.textContent=_fxDT;
+ var df=document.getElementById('fx-def-kpi');if(df)df.textContent=_fxDef;
+ var as=document.getElementById('fx-auto-stat');if(as)as.textContent='Automated: '+_fxDA+' · Human review: '+_fxDH;
+ },850);
+}
+function fxSel(i){
+ document.querySelectorAll('.fx-line').forEach(el=>el.classList.remove('selected'));
+ document.getElementById('fxl-'+i).classList.add('selected');
+ _fxSel=i;fxRenderTwin(i);
+}
+function fxTab(tab,btn){
+ document.querySelectorAll('.fx-rtab').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.fx-panel').forEach(p=>p.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('fx-p-'+tab).classList.add('active');
+ if(tab==='twin'&&_fxSel!==null)fxRenderTwin(_fxSel);
+}
+function fxRenderTwin(i){
+ var l=window._fxLines[i];if(!l)return;
+ var tb=document.getElementById('fx-twin-body');if(!tb)return;
+ var vr=Math.min(l.rate+4,100),isDiff=l.rate<90;
+ var msg=isDiff?'Digital twin detected force calibration drift — physical line running below optimal. Recalibration scheduled for next maintenance window.':'Virtual and actual states aligned. Platform validated this task in digital twin before deployment — eliminating physical trial-and-error.';
+ tb.innerHTML=`<div style="font-size:13px;font-weight:600;color:#5080c0;margin-bottom:10px">${l.n} — virtual vs. actual</div>
+<div class="fx-tc">
+ <div class="fx-tcol"><div class="fx-tcol-hd virt">Virtual (twin)</div>
+ <div class="fx-trow"><span class="fx-tl">Efficiency</span><span class="fx-tv ok">${vr}%</span></div>
+ <div class="fx-trow"><span class="fx-tl">Force setting</span><span class="fx-tv ok">Calibrated</span></div>
+ <div class="fx-trow"><span class="fx-tl">Defect rate</span><span class="fx-tv ok">0.08%</span></div>
+ </div>
+ <div class="fx-tcol"><div class="fx-tcol-hd act">Actual (physical)</div>
+ <div class="fx-trow"><span class="fx-tl">Efficiency</span><span class="fx-tv ${isDiff?'diff':'ok'}">${l.rate}%</span></div>
+ <div class="fx-trow"><span class="fx-tl">Force setting</span><span class="fx-tv ${isDiff?'diff':'ok'}">${isDiff?'Drift detected':'Nominal'}</span></div>
+ <div class="fx-trow"><span class="fx-tl">Defect rate</span><span class="fx-tv ${l.rate<85?'diff':'ok'}">${(Math.abs(100-l.rate)*0.06).toFixed(2)}%</span></div>
+ </div>
+</div>
+<div class="fx-insight"><div class="fx-insight-lbl">AI agent observation</div><div class="fx-insight-txt">${msg}</div></div>`;
+}
+
+var _pkSav=0,_pkIdle=0,_pkInt=null;
+function initPKAnim(){
+ if(_pkInt)clearInterval(_pkInt);
+ var trucks=window._pkTrucks||[];
+ _pkIdle=trucks.filter(t=>t.s==='idle'||t.s==='alert').length;
+ var idleEl=document.getElementById('pk-idle-count');if(idleEl)idleEl.textContent=_pkIdle;
+ _pkInt=setInterval(function(){
+ _pkSav+=Math.round(Math.random()*280+120);
+ var sv=document.getElementById('pk-savings');if(sv)sv.textContent='$'+_pkSav.toLocaleString();
+ },1800);
+}
+function pkToggle(i){
+ var det=document.getElementById('pkr-det-'+i);
+ if(!det)return;
+ var open=det.classList.contains('show');
+ document.querySelectorAll('.pk-rec-det').forEach(d=>d.classList.remove('show'));
+ if(!open)det.classList.add('show');
+}
+function pkAct(e,i){
+ e.stopPropagation();
+ var rec=document.getElementById('pkr-'+i);
+ if(rec){rec.classList.add('acted');rec.querySelector('.pk-act-btn').textContent='Actioned ✓';}
+ var recs=document.getElementById('pk-recs');
+ if(recs){var n=parseInt(recs.textContent)||0;recs.textContent=Math.max(0,n-1);}
+}
+
+// ── HOOK MOCKUPS INTO showArc ──────────────────────────────────
+var _origShowArc=showArc;
+showArc=function(caseId,idx,btn){
+ _origShowArc(caseId,idx,btn);
+ if(idx===1){
+ setTimeout(function(){
+ if(caseId==='rt')initRTAnim();
+ else if(caseId==='jd')initJDAnim();
+ else if(caseId==='fx')initFXFeed();
+ else if(caseId==='pk')initPKAnim();
+ },200);
+ }
+};
+
+</script>
+</body>
+</html>
